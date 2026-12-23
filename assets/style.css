@@ -1,0 +1,1066 @@
+/* Minimal academic website with a light accent color.
+   The goal is still a plain faculty-page style: text-first, compact, readable. */
+
+:root {
+  --text: #111111;
+  --muted: #555555;
+  --rule: #dddddd;
+  --link: #7b2d26;
+  --accent: #7b2d26;
+  --accent-soft: #f8eeee;
+  --accent-line: #d9a09a;
+  --bg: #ffffff;
+  --nav-bg: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 17px;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  background: var(--bg);
+  font-family: Georgia, "Times New Roman", Times, serif;
+  line-height: 1.48;
+}
+
+a {
+  color: var(--link);
+  text-decoration: underline;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.site-nav {
+  border-bottom: 1px solid var(--rule);
+  border-top: 3px solid var(--accent);
+  background: var(--nav-bg);
+}
+
+.nav-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0.72rem 1rem;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.nav-name {
+  font-weight: bold;
+  color: var(--accent);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.35rem 0.72rem;
+  font-size: 0.96rem;
+}
+
+.nav-links a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+main {
+  max-width: 780px;
+  margin: 2.1rem auto 4rem;
+  padding: 0 1rem;
+}
+
+header.page-header {
+  margin-bottom: 1.5rem;
+}
+
+h1 {
+  font-size: 1.9rem;
+  margin: 0 0 0.8rem;
+  line-height: 1.15;
+  color: var(--accent);
+}
+
+h2 {
+  font-size: 1.25rem;
+  margin: 2.1rem 0 0.5rem;
+  border-top: 1px solid var(--rule);
+  padding-top: 0.9rem;
+}
+
+h3 {
+  font-size: 1.05rem;
+  margin: 1.35rem 0 0.3rem;
+  color: var(--accent);
+}
+
+p {
+  margin: 0.6rem 0;
+}
+
+ul {
+  margin-top: 0.35rem;
+  padding-left: 1.35rem;
+}
+
+li {
+  margin: 0.35rem 0;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--rule);
+  margin: 1.7rem 0;
+}
+
+.bio-row {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 1.4rem;
+  align-items: start;
+}
+
+.headshot {
+  width: 150px;
+  height: 190px;
+  object-fit: cover;
+  border: 1px solid var(--rule);
+}
+
+.links-line {
+  margin-top: 0.8rem;
+}
+
+.links-line a:not(:last-child)::after {
+  content: ",";
+  color: var(--text);
+  text-decoration: none;
+  display: inline-block;
+  margin-right: 0.25rem;
+}
+
+.note {
+  color: var(--muted);
+}
+
+.callout {
+  border-left: 3px solid var(--accent-line);
+  background: var(--accent-soft);
+  padding: 0.65rem 0.85rem;
+  margin: 1rem 0 1.4rem;
+}
+
+.paper {
+  margin: 0.85rem 0 1rem;
+}
+
+.paper-title {
+  font-weight: bold;
+}
+
+.paper-meta {
+  color: var(--muted);
+}
+
+.tag {
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.news-date {
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.course, .book, .post, .student {
+  margin: 0.95rem 0;
+}
+
+.student-name {
+  font-weight: bold;
+}
+
+.student-meta {
+  color: var(--muted);
+}
+
+.footer {
+  max-width: 780px;
+  margin: 0 auto 2rem;
+  padding: 1rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  border-top: 1px solid var(--rule);
+}
+
+@media (max-width: 700px) {
+  .nav-inner {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .nav-links {
+    justify-content: flex-start;
+  }
+
+  .bio-row {
+    grid-template-columns: 1fr;
+  }
+
+  .headshot {
+    width: 135px;
+    height: 170px;
+  }
+}
+
+/* ---------- Additions for this site (blog posts, course pages, small helpers) ---------- */
+
+.crumbs {
+  margin: 0 0 0.4rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.lead {
+  color: var(--muted);
+  font-style: italic;
+  margin-bottom: 1.2rem;
+}
+
+.post h3 {
+  margin-bottom: 0.15rem;
+}
+
+.post p {
+  margin: 0.2rem 0;
+}
+
+.post-body h2:first-of-type {
+  margin-top: 1.6rem;
+}
+
+/* Displayed equations: scroll sideways on small screens instead of overflowing the page. */
+.eq, mjx-container[display="true"] {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+}
+
+.eq {
+  margin: 0.9rem 0;
+}
+
+ol {
+  margin-top: 0.35rem;
+  padding-left: 1.5rem;
+}
+
+ol.algo {
+  border-left: 3px solid var(--accent-line);
+  padding: 0.3rem 0 0.3rem 2.2rem;
+  margin: 0.9rem 0;
+}
+
+blockquote.statement {
+  border-left: 3px solid var(--accent-line);
+  margin: 1rem 0;
+  padding: 0.2rem 0 0.2rem 1rem;
+}
+
+.refs {
+  font-size: 0.93rem;
+  color: #333333;
+}
+
+.post-nav {
+  margin-top: 2.2rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.95rem;
+}
+
+pre, code {
+  font-family: Menlo, Consolas, "Courier New", monospace;
+  font-size: 0.86rem;
+}
+
+pre {
+  overflow-x: auto;
+  border-left: 3px solid var(--rule);
+  padding: 0.4rem 0 0.4rem 0.9rem;
+}
+
+table.plain {
+  border-collapse: collapse;
+  margin: 0.8rem 0;
+  font-size: 0.93rem;
+  display: block;
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+table.plain td, table.plain th {
+  border: 1px solid var(--rule);
+  padding: 0.3rem 0.55rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+table.plain th {
+  background: var(--accent-soft);
+}
+
+.book-cover {
+  float: right;
+  width: 150px;
+  height: auto;
+  margin: 0.2rem 0 0.8rem 1.2rem;
+  border: 1px solid var(--rule);
+}
+
+.book {
+  overflow: auto;
+}
+
+@media (max-width: 700px) {
+  .book-cover {
+    float: none;
+    display: block;
+    margin: 0.6rem 0;
+  }
+}
+
+/* ---------- Second round: navigation with eleven items, figures, grids, publications, people ---------- */
+
+.nav-inner {
+  max-width: 1040px;
+}
+
+.nav-links {
+  font-size: 0.94rem;
+}
+
+.fig {
+  margin: 1.4rem 0;
+}
+
+.fig img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.fig figcaption {
+  margin-top: 0.4rem;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.dir-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.3rem 1.7rem;
+  margin: 1.1rem 0;
+}
+
+.dir-grid.three {
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+.dir-item {
+  border-top: 3px solid var(--accent-line);
+  padding-top: 0.7rem;
+}
+
+.dir-item img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.dir-item h3 {
+  margin: 0.5rem 0 0.25rem;
+  font-size: 1.02rem;
+}
+
+.dir-item h3 a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.dir-item h3 a:hover {
+  text-decoration: underline;
+}
+
+.dir-item p {
+  margin: 0;
+  font-size: 0.94rem;
+}
+
+.chips span {
+  display: inline-block;
+  border: 1px solid var(--accent-line);
+  border-radius: 999px;
+  padding: 0.05rem 0.65rem;
+  margin: 0.15rem 0.3rem 0.15rem 0;
+  font-size: 0.82rem;
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.toc a {
+  display: inline-block;
+  margin: 0.1rem 0.9rem 0.1rem 0;
+  font-size: 0.92rem;
+}
+
+ul.work li {
+  margin-bottom: 0.45rem;
+}
+
+.covers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.1rem;
+  margin: 0.9rem 0;
+}
+
+.covers img {
+  height: 215px;
+  width: auto;
+  border: 1px solid var(--rule);
+}
+
+.covers.right {
+  float: right;
+  margin: 0.2rem 0 0.8rem 1.2rem;
+  gap: 0.6rem;
+}
+
+.covers.right img {
+  height: 190px;
+}
+
+.pubs {
+  display: grid;
+  grid-template-columns: 4.3rem 1fr;
+  margin-top: 1.2rem;
+}
+
+.pub-year {
+  border-top: 1px solid var(--rule);
+  padding-top: 0.55rem;
+  font-weight: bold;
+  color: var(--accent);
+}
+
+.pub-list {
+  border-top: 1px solid var(--rule);
+  list-style: none;
+  margin: 0;
+  padding: 0.55rem 0 0.35rem;
+}
+
+.pub-list li {
+  margin: 0 0 0.6rem;
+  font-size: 0.95rem;
+  line-height: 1.42;
+}
+
+.pub-t {
+  font-weight: bold;
+}
+
+.pub-v {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.pub-l a {
+  margin-left: 0.45rem;
+  font-size: 0.86rem;
+}
+
+.me {
+  text-decoration: underline;
+  text-decoration-color: var(--accent-line);
+}
+
+.people {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem 1.6rem;
+  margin: 0.9rem 0;
+}
+
+.person {
+  display: flex;
+  gap: 0.85rem;
+  align-items: flex-start;
+}
+
+.avatar {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid var(--accent-line);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.small {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.button {
+  display: inline-block;
+  border: 1px solid var(--accent);
+  border-radius: 3px;
+  padding: 0.3rem 0.95rem;
+  margin-right: 0.7rem;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.button:hover {
+  background: var(--accent-soft);
+}
+
+dl.facts {
+  display: grid;
+  grid-template-columns: 8rem 1fr;
+  gap: 0.35rem 1rem;
+  margin: 1rem 0;
+}
+
+dl.facts dt {
+  font-weight: bold;
+}
+
+dl.facts dd {
+  margin: 0;
+}
+
+ul.news {
+  list-style: none;
+  padding-left: 0;
+}
+
+ul.news li {
+  display: grid;
+  grid-template-columns: 3.4rem 1fr;
+  margin-bottom: 0.35rem;
+}
+
+li p {
+  margin: 0.2rem 0;
+}
+
+@media (max-width: 700px) {
+  .dir-grid, .dir-grid.three, .people {
+    grid-template-columns: 1fr;
+  }
+  .covers img {
+    height: 150px;
+  }
+  .covers.right {
+    float: none;
+    margin-left: 0;
+  }
+  .pubs {
+    grid-template-columns: 1fr;
+  }
+  .pub-list {
+    border-top: none;
+    padding-top: 0.2rem;
+  }
+  dl.facts {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  dl.facts dd {
+    margin-bottom: 0.6rem;
+  }
+}
+
+/* ---------- Third round: calmer home, research, teaching and students pages ---------- */
+
+.dir-rows {
+  margin-top: 0.6rem;
+}
+
+a.dir-row {
+  display: grid;
+  grid-template-columns: 190px 1fr;
+  gap: 1.4rem;
+  align-items: center;
+  padding: 0.9rem 0;
+  border-top: 1px solid var(--rule);
+  color: var(--text);
+  text-decoration: none;
+}
+
+a.dir-row:first-child {
+  border-top: none;
+  padding-top: 0.3rem;
+}
+
+a.dir-row:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+a.dir-row img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+a.dir-row strong {
+  display: block;
+  color: var(--accent);
+  margin-bottom: 0.2rem;
+}
+
+a.dir-row:hover strong {
+  text-decoration: underline;
+}
+
+a.dir-row span span {
+  font-size: 0.95rem;
+}
+
+ul.news, ul.terms {
+  list-style: none;
+  padding-left: 0;
+  margin: 0.6rem 0 1rem;
+}
+
+ul.news li, ul.terms li {
+  display: grid;
+  grid-template-columns: 3.4rem 1fr;
+  gap: 0 0.8rem;
+  margin: 0;
+  padding: 0.28rem 0;
+}
+
+ul.terms li {
+  grid-template-columns: 7rem 1fr;
+  padding: 0.4rem 0;
+  border-top: 1px solid var(--rule);
+}
+
+ul.terms li:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.news-date, .term {
+  color: var(--muted);
+}
+
+.plain-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0 1.8rem;
+}
+
+.plain-cols h3 {
+  margin-top: 0.6rem;
+}
+
+.plain-cols p {
+  font-size: 0.95rem;
+}
+
+/* tables with rules only, no boxes */
+table.plain {
+  display: table;
+  width: 100%;
+  border-top: 1px solid var(--rule);
+}
+
+table.plain td, table.plain th {
+  border: none;
+  border-bottom: 1px solid var(--rule);
+  padding: 0.35rem 0.9rem 0.35rem 0;
+}
+
+table.plain th {
+  background: none;
+  color: var(--muted);
+  font-weight: normal;
+  font-size: 0.88rem;
+}
+
+dl.facts {
+  grid-template-columns: 10.5rem 1fr;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  padding: 0.8rem 0;
+}
+
+dl.facts dt {
+  font-weight: normal;
+  color: var(--muted);
+}
+
+.members {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1.8rem 1.8rem;
+  margin: 1.1rem 0 0.6rem;
+}
+
+.member-photo {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--accent-line);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 1.5rem;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.7rem;
+}
+
+.member-name {
+  font-weight: bold;
+  font-size: 1.02rem;
+}
+
+.member-role {
+  color: var(--accent);
+  font-size: 0.93rem;
+}
+
+.member-meta {
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.4;
+  margin-top: 0.1rem;
+}
+
+.member p {
+  font-size: 0.92rem;
+  line-height: 1.5;
+  margin: 0.55rem 0 0;
+}
+
+ul.mqp {
+  border-top: none;
+  padding-top: 0;
+}
+
+@media (max-width: 700px) {
+  a.dir-row {
+    grid-template-columns: 110px 1fr;
+    gap: 0.9rem;
+  }
+  .plain-cols, .members {
+    grid-template-columns: 1fr;
+  }
+  table.plain {
+    display: block;
+  }
+}
+
+/* ---------- Fourth round: wider page, term lists, equal student blocks, project list ---------- */
+
+main, .footer {
+  max-width: 980px;
+}
+
+.nav-inner {
+  max-width: 980px;
+}
+
+.fig img {
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.fig figcaption {
+  max-width: 820px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.terms {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr;
+  gap: 0.55rem 1rem;
+  margin: 0.9rem 0 1.2rem;
+}
+
+.terms .term {
+  font-weight: bold;
+  color: var(--text);
+}
+
+.terms div {
+  line-height: 1.6;
+}
+
+ul.two-col {
+  columns: 2;
+  column-gap: 2.2rem;
+}
+
+ul.two-col li {
+  break-inside: avoid;
+}
+
+.members {
+  gap: 1.6rem 2.2rem;
+}
+
+.member {
+  display: flex;
+  flex-direction: column;
+}
+
+.member-photo {
+  width: 88px;
+  height: 88px;
+}
+
+.member-name {
+  min-height: 1.6rem;
+}
+
+.member-meta {
+  min-height: 1.3rem;
+}
+
+.member-topic {
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.93rem;
+  line-height: 1.45;
+}
+
+.projects {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.3rem 2.4rem;
+  margin: 1rem 0;
+}
+
+.project-title {
+  font-weight: bold;
+}
+
+.project-people {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin: 0.1rem 0 0.3rem;
+}
+
+.project p {
+  margin: 0;
+  font-size: 0.94rem;
+}
+
+@media (max-width: 700px) {
+  .terms {
+    grid-template-columns: 1fr;
+    gap: 0.1rem;
+  }
+  .terms .term {
+    margin-top: 0.7rem;
+  }
+  ul.two-col {
+    columns: 1;
+  }
+  .projects {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Fifth round: projects stacked one under another ---------- */
+
+.projects {
+  display: block;
+}
+
+.project {
+  border-left: 3px solid var(--accent-line);
+  padding: 0.15rem 0 0.2rem 1.1rem;
+  margin: 1.3rem 0;
+}
+
+.project-title {
+  color: var(--accent);
+  font-size: 1.04rem;
+}
+
+.project-people {
+  margin: 0.05rem 0 0;
+}
+
+.project p {
+  margin-top: 0.5rem;
+}
+
+/* ---------- Sixth round: book rows without text wrapping under the cover, and the two course tracks ---------- */
+
+.book-row {
+  display: grid;
+  grid-template-columns: 1fr 190px;
+  gap: 2.2rem;
+  align-items: start;
+}
+
+.book-row.two {
+  grid-template-columns: 1fr 330px;
+}
+
+.book-row img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule);
+}
+
+.book-covers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+}
+
+.book-sub {
+  margin-top: 0;
+}
+
+.book-row h3:first-of-type {
+  margin-top: 0.6rem;
+}
+
+.tracks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.6rem;
+  margin: 1.2rem 0 0.6rem;
+}
+
+.track {
+  display: flex;
+  flex-direction: column;
+  border-top: 3px solid var(--accent);
+  padding-top: 0.8rem;
+}
+
+.track-level {
+  font-size: 0.78rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.track h3 {
+  margin: 0.3rem 0 0.35rem;
+  font-size: 1.14rem;
+  line-height: 1.3;
+  min-height: 2.6em;
+}
+
+.track h3 a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.track h3 a:hover {
+  text-decoration: underline;
+}
+
+.track p {
+  margin: 0 0 0.6rem;
+  font-size: 0.96rem;
+}
+
+.track-lead {
+  font-style: italic;
+  color: var(--muted);
+}
+
+.track-meta {
+  color: var(--muted);
+  font-size: 0.88rem !important;
+  margin-top: auto !important;
+  padding-top: 0.2rem;
+}
+
+.track p:last-child {
+  margin-bottom: 0;
+  margin-top: auto;
+  padding-top: 0.3rem;
+}
+
+@media (max-width: 700px) {
+  .book-row, .book-row.two {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .book-row > a, .book-covers {
+    max-width: 260px;
+  }
+  .tracks {
+    grid-template-columns: 1fr;
+    gap: 1.6rem;
+  }
+  .track h3 {
+    min-height: 0;
+  }
+}
+
+/* ---------- Seventh round: running text lined up on both sides ----------
+   Lists of papers, labels, tables, and very narrow columns stay on the left, where stretching would leave gaps. */
+
+main p, main li, main dd, a.dir-row span span, .fig figcaption {
+  text-align: justify;
+  hyphens: auto;
+  hyphenate-limit-chars: 7 3 3;
+}
+
+.links-line, .crumbs, .page-header .lead, .pub-list li, .refs li, .post-nav, .eq, .track-meta,
+main li.short, ul.two-col li, ul.news li, dl.facts dd {
+  text-align: left;
+  hyphens: manual;
+}
+
+@media (max-width: 700px) {
+  main li, main li p, main dd, main p:has(br), main p:has(> a[href^="mailto"]), a.dir-row span span, .fig figcaption, .post-body p, .track p {
+    text-align: left;
+    hyphens: manual;
+  }
+}
+
+/* Contact page: one rule between the details and the next section, none after the last list */
+dl.facts:has(+ h2), dl.facts.last { border-bottom: 0; }
+dl.facts.last { border-top: 0; margin-top: 0.5rem; }

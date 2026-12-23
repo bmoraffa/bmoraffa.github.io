@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Energy-Based Conditional Diffusion Models | Bahman Moraffah</title>
+  <meta name="description" content="Energy-based conditional diffusion models (EBCDMs) use a conditional energy function to generate samples for a given condition through a diffusion process.">
+  <link rel="stylesheet" href="assets/style.css">
+  <script>
+    window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+  <nav class="site-nav" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a class="nav-name" href="index.html">Bahman Moraffah</a>
+      <div class="nav-links">
+        <a href="index.html" class="">Home</a>
+        <a href="research.html" class="">Research</a>
+        <a href="https://sail-lab-wpi.github.io/">SAIL</a>
+        <a href="publications.html" class="">Publications</a>
+        <a href="books.html" class="">Books</a>
+        <a href="teaching.html" class="">Teaching</a>
+        <a href="tools.html" class="">Tools</a>
+        <a href="blog.html" class="active">Blog</a>
+        <a href="service.html" class="">Service</a>
+        <a href="contact.html" class="">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <header class="page-header">
+      <p class="crumbs"><a href="blog.html">Blog</a> &rsaquo; Variants of Diffusion Models</p>
+      <h1>Energy-Based Conditional Diffusion Models</h1>
+      <p class="paper-meta">Bahman Moraffah &middot; 2021 &middot; 10 min read</p>
+    </header>
+
+    <article class="post-body">
+<p class="lead">Energy-based conditional diffusion models (EBCDMs) use a conditional energy function to generate samples for a given condition through a diffusion process.</p>
+
+<h2>Background on Energy-Based Models (EBMs)</h2>
+<p>Energy-based Models (EBMs) are a class of probabilistic models where the probability of a configuration (e.g., a data point) is defined in terms of an energy function. The energy function assigns lower energies to more probable or desirable configurations. Mathematically, the probability distribution over data \( x \) is given by the Boltzmann distribution:</p>
+<p class="eq">\[p_{\theta}(x) = \frac{\exp(-E_{\theta}(x))}{Z_{\theta}},\]</p>
+<p>where \( E_{\theta}(x) \) is the energy function parameterized by \( \theta \), and \( Z_{\theta} = \int \exp(-E_{\theta}(x)) dx \) is the partition function ensuring normalization.</p>
+<h2>Energy-Based Conditional Diffusion Models (EBCDMs)</h2>
+<p>The key idea of Energy-based Conditional Diffusion Models (EBCDMs) is to define a conditional energy function \( E_{\theta}(x, y) \) that measures the compatibility between a data sample \( x \) and a condition \( y \). The conditional probability distribution is then defined using the Boltzmann distribution:</p>
+<p class="eq">\[p_{\theta}(x | y) = \frac{\exp(-E_{\theta}(x, y))}{Z_{\theta}(y)},\]</p>
+<p>where \( Z_{\theta}(y) = \int \exp(-E_{\theta}(x, y)) dx \) is the partition function, which is generally intractable to compute exactly. In EBCDMs, the energy function is parameterized using a neural network, and the model is trained by optimizing a loss function that encourages the energy to be low for pairs of samples and conditions that are likely to occur together and high otherwise.</p>
+<h2>Loss Function</h2>
+<p>The training of EBCDMs involves minimizing a loss function that is typically based on contrastive divergence or noise-contrastive estimation. One common choice is the score matching loss, which for conditional models can be formulated as:</p>
+<p class="eq">\[\mathcal{L}(\theta) = \mathbb{E}_{x, y \sim p_{\text{data}}(x, y)} \left[ \frac{1}{2} \left\| \nabla_x E_{\theta}(x, y) + \nabla_x \log p_{\text{data}}(x | y) \right\|^2 \right] \]</p>
+<p>where \( p_{\text{data}}(x, y) \) is the joint distribution of data samples and conditions, and \( p_{\text{data}}(x | y) \) is the true conditional distribution of data given the condition.</p>
+<h2>Conditional Generation with EBCDMs</h2>
+<p>Conditional generation with an EBCDM has a training phase and a sampling phase.</p>
+<p><strong>Training.</strong> Train the energy-based model by minimizing \(\mathcal{L}(\theta)\) with gradient descent. This step needs samples from the data distribution together with their conditions.</p>
+<p><strong>Sampling.</strong> To generate a sample for a given condition \(y\), run a diffusion process that starts from noise and is guided by the gradient of the energy function:</p>
+<ol class="algo">
+<li>Initialize \(x_T\) with random noise.</li>
+<li>For \(t = T, T-1, \ldots, 1\), update with a Langevin dynamics step
+\[ x_{t-1} = x_t - \frac{\eta_t}{2} \nabla_x E_{\theta}(x_t, y) + \sqrt{\eta_t}\, \epsilon_t, \]
+where \(\eta_t\) is the step size and \(\epsilon_t \sim \mathcal{N}(0, I)\) is Gaussian noise.</li>
+<li>Return \(x_0\), a sample conditioned on \(y\).</li>
+</ol>
+<h2 id="references">References</h2>
+<ol class="refs">
+<li>Y. LeCun, S. Chopra, R. Hadsell, M. Ranzato, and F. J. Huang. A tutorial on energy-based learning. In <em>Predicting Structured Data</em>, MIT Press, 2006.</li>
+<li>Y. Song and S. Ermon. <a href="https://arxiv.org/abs/1907.05600">Generative modeling by estimating gradients of the data distribution</a>. NeurIPS, 2019.</li>
+</ol>
+    </article>
+
+    <p class="post-nav">&larr; <a href="blog-latent-diffusion.html">Latent Diffusion Models</a><br><a href="blog-gamma-diffusion.html">Gamma Denoising Diffusion Models</a> &rarr;<br><a href="blog.html">All posts</a></p>
+  </main>
+
+  <footer class="footer">Last updated December 2026.</footer>
+</body>
+</html>

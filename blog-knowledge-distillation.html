@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Knowledge Distillation: Techniques and Applications | Bahman Moraffah</title>
+  <meta name="description" content="Training a small student model to emulate a large teacher model, the loss that makes it work, and its use in diffusion generative models.">
+  <link rel="stylesheet" href="assets/style.css">
+  <script>
+    window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+  <nav class="site-nav" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a class="nav-name" href="index.html">Bahman Moraffah</a>
+      <div class="nav-links">
+        <a href="index.html" class="">Home</a>
+        <a href="research.html" class="">Research</a>
+        <a href="https://sail-lab-wpi.github.io/">SAIL</a>
+        <a href="publications.html" class="">Publications</a>
+        <a href="books.html" class="">Books</a>
+        <a href="teaching.html" class="">Teaching</a>
+        <a href="tools.html" class="">Tools</a>
+        <a href="blog.html" class="active">Blog</a>
+        <a href="service.html" class="">Service</a>
+        <a href="contact.html" class="">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <header class="page-header">
+      <p class="crumbs"><a href="blog.html">Blog</a> &rsaquo; Architectures and Fast Sampling</p>
+      <h1>Knowledge Distillation: Techniques and Applications</h1>
+      <p class="paper-meta">Bahman Moraffah &middot; 2020 &middot; 10 min read</p>
+    </header>
+
+    <article class="post-body">
+<p class="lead">Training a small student model to emulate a large teacher model, the loss that makes it work, and its use in diffusion generative models.</p>
+
+<h2>Introduction</h2>
+<p>Knowledge distillation is a machine learning technique in which a smaller, simpler model (the <em>student</em>) is trained to emulate a larger, more complex model (the <em>teacher</em>). The aim is to keep the teacher&rsquo;s performance while using fewer resources [1].</p>
+
+<h2>How Knowledge Distillation Works</h2>
+<p>A compact student model learns from both the categorical labels and the soft outputs (class probabilities) produced by a stronger teacher model. This lets the student mimic the decision boundaries the teacher has learned, and so preserve performance with less computational overhead.</p>
+
+<h3>Loss Function</h3>
+<p>Write \( z^{S} \) for the student&rsquo;s logits, \( z^{T} \) for the teacher&rsquo;s logits, \( Y \) for the true labels, and \( \tau \) for the temperature. The loss combines a cross-entropy term and a distillation term, so the student learns from both the labels and the teacher&rsquo;s soft targets:</p>
+<p class="eq">\[ L = (1 - \alpha) \cdot L_{CE}\big(\text{Softmax}(z^{S}), Y\big) + \alpha \cdot \tau^2 \cdot L_{KL}\big(\text{Softmax}(z^{T}/\tau) \,\|\, \text{Softmax}(z^{S}/\tau)\big). \]</p>
+<ul>
+<li><strong>Softmax.</strong> \( \text{Softmax}(z)_i = \frac{e^{z_i}}{\sum_{j} e^{z_j}} \), where \( z \) are the logits of a model. With temperature \( \tau \), it becomes \[ \text{Softmax}(z/\tau)_i = \frac{e^{z_i/\tau}}{\sum_{j} e^{z_j/\tau}}, \] and \( \tau \) adjusts the sharpness of the probability distribution.</li>
+<li><strong>Cross-entropy.</strong> The term \[ L_{CE}(\text{Softmax}(z^{S}), Y) = -\sum_{i} Y_i \log \text{Softmax}(z^{S})_i \] measures the discrepancy between the student&rsquo;s predicted probabilities and the true labels, where \( Y_i \) are the indicator variables for class membership.</li>
+<li><strong>KL divergence.</strong> \( L_{KL} \) measures how far the student&rsquo;s softened output distribution is from the teacher&rsquo;s, and minimizing it pulls the two distributions together.</li>
+</ul>
+<p>The factor \( \tau^2 \) in the distillation term compensates for the scaling of the gradients. As the temperature increases, the softened probabilities become less confident and the gradients through the softmax shrink, roughly as \( 1/\tau^2 \). Multiplying by \( \tau^2 \) keeps the distillation term on the same scale as the cross-entropy term.</p>
+<p>Writing \( p^{T}_i = \text{Softmax}(z^{T}/\tau)_i \) and \( p^{S}_i = \text{Softmax}(z^{S}/\tau)_i \) and substituting the definitions, the loss is</p>
+<p class="eq">\[ L = -(1 - \alpha) \sum_{i} Y_i \log \text{Softmax}(z^{S})_i + \alpha \, \tau^2 \sum_i p^{T}_i \log \frac{p^{T}_i}{p^{S}_i}. \]</p>
+
+<h2>Model Compression and Knowledge Distillation</h2>
+<p>Model compression reduces the computational complexity of a model while trying to retain its performance: a smaller, faster, more efficient model is built from a larger one. This can be done by parameter pruning and quantization, or by more sophisticated approaches such as knowledge distillation [2].</p>
+<p>In the context of distillation, compression can be written as a transformation \( C \) applied to a teacher model \( f_T \) to produce a student model \( f_S \). The goal is to minimize the performance difference between the two while reducing size or complexity:</p>
+<p class="eq">\[ f_S = C(f_T), \qquad \text{minimize } L(f_S, f_T). \]</p>
+<p>Here \( L(f_S, f_T) \) can be any suitable loss that measures the discrepancy between the outputs of \( f_S \) and \( f_T \), such as cross-entropy or KL divergence. Knowledge distillation aligns the functional behavior of the two models by training the student to emulate the soft outputs of the teacher, which compresses the teacher into a more manageable size with comparable performance.</p>
+
+<h2>Training and Inference</h2>
+<p>Training a distilled model balances learning from hard targets through the cross-entropy term and mimicking the teacher&rsquo;s softened outputs through the KL term. The balance is set by the hyperparameter \( \alpha \), and the temperature \( \tau \) controls how soft the targets are.</p>
+<p>At inference time the student operates on its own, with temperature one. Despite its reduced size, the distilled model retains much of the teacher&rsquo;s effectiveness, so it performs well where computational resources are limited.</p>
+
+<h2>Applications in Diffusion Generative Models</h2>
+<p>Knowledge distillation is increasingly used in diffusion generative models. Distilling a high-fidelity sampler that needs many steps into a student that needs only a few greatly reduces the cost of generating new samples while keeping quality high; progressive distillation [3] and consistency models [4] are two examples. See also the post on <a href="blog-architectures.html">architectures of diffusion and consistency models</a>.</p>
+
+<h2>Conclusion</h2>
+<p>Knowledge distillation is a practical way to deploy complex machine learning models in resource-constrained environments, which broadens where advanced models can be used.</p>
+<h2 id="references">References</h2>
+<ol class="refs">
+<li>G. Hinton, O. Vinyals, and J. Dean. <a href="https://arxiv.org/abs/1503.02531">Distilling the knowledge in a neural network</a>. 2015.</li>
+<li>A. Romero, N. Ballas, S. E. Kahou, A. Chassang, C. Gatta, and Y. Bengio. <a href="https://arxiv.org/abs/1412.6550">FitNets: Hints for thin deep nets</a>. ICLR, 2015.</li>
+<li>T. Salimans and J. Ho. <a href="https://arxiv.org/abs/2202.00512">Progressive distillation for fast sampling of diffusion models</a>. ICLR, 2022.</li>
+<li>Y. Song, P. Dhariwal, M. Chen, and I. Sutskever. <a href="https://arxiv.org/abs/2303.01469">Consistency models</a>. ICML, 2023.</li>
+</ol>
+    </article>
+
+    <p class="post-nav">&larr; <a href="blog-architectures.html">Architectural Design of Diffusion and Consistency Models</a><br><a href="blog.html">All posts</a></p>
+  </main>
+
+  <footer class="footer">Last updated December 2026.</footer>
+</body>
+</html>

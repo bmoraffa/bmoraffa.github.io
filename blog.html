@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blog | Bahman Moraffah</title>
+  <meta name="description" content="Bahman Moraffah, Department of Computer Science, Data Science, and Artificial Intelligence, Worcester Polytechnic Institute. Statistical Artificial Intelligence Lab (SAIL).">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <nav class="site-nav" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a class="nav-name" href="index.html">Bahman Moraffah</a>
+      <div class="nav-links">
+        <a href="index.html" class="">Home</a>
+        <a href="research.html" class="">Research</a>
+        <a href="https://sail-lab-wpi.github.io/">SAIL</a>
+        <a href="publications.html" class="">Publications</a>
+        <a href="books.html" class="">Books</a>
+        <a href="teaching.html" class="">Teaching</a>
+        <a href="tools.html" class="">Tools</a>
+        <a href="blog.html" class="active">Blog</a>
+        <a href="service.html" class="">Service</a>
+        <a href="contact.html" class="">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <header class="page-header">
+      <h1>Blog</h1>
+    </header>
+
+    <p>
+      Technical notes on diffusion models, generative modeling, Bayesian inference, and the mathematics behind them.
+      Equations are typeset with MathJax.
+    </p>
+
+    <h2>Foundations of Diffusion Models</h2>
+    <article class="post">
+      <h3><a href="blog-diffusion-models.html">A Deep Dive into Diffusion Models: Forward and Reverse Processes</a></h3>
+      <p>The forward and reverse processes of continuous-time diffusion models, and how they are used to train a model and generate data.</p>
+      <p class="paper-meta">2021 &middot; 20 min read</p>
+    </article>
+    <article class="post">
+      <h3><a href="blog-girsanov.html">Girsanov&rsquo;s Theorem: Intuition and Uses</a></h3>
+      <p>Change the measure, change the drift: how exponential tilting turns biased paths into driftless Brownian motion.</p>
+      <p class="paper-meta">2025 &middot; 8 min read</p>
+    </article>
+    <h2>Variants of Diffusion Models</h2>
+    <article class="post">
+      <h3><a href="blog-latent-diffusion.html">Latent Diffusion Models</a></h3>
+      <p>Latent diffusion models (LDMs) run the diffusion process in a learned latent space, which makes generation more efficient and better suited to high-dimensional data.</p>
+      <p class="paper-meta">2021 &middot; 10 min read</p>
+    </article>
+    <article class="post">
+      <h3><a href="blog-energy-based-conditional-diffusion.html">Energy-Based Conditional Diffusion Models</a></h3>
+      <p>Energy-based conditional diffusion models (EBCDMs) use a conditional energy function to generate samples for a given condition through a diffusion process.</p>
+      <p class="paper-meta">2021 &middot; 10 min read</p>
+    </article>
+    <article class="post">
+      <h3><a href="blog-gamma-diffusion.html">Gamma Denoising Diffusion Models</a></h3>
+      <p>Gamma diffusion models replace Gaussian noise with Gamma noise in the diffusion process, which helps with data that are skewed or heavy-tailed.</p>
+      <p class="paper-meta">2021 &middot; 10 min read</p>
+    </article>
+    <h2>Geometry of Diffusion Models</h2>
+    <article class="post">
+      <h3><a href="blog-riemannian-geometry.html">Latent Space of Diffusion Models with Riemannian Geometry</a></h3>
+      <p>Looking at the latent space of diffusion models geometrically, through the pullback metric and the local latent basis, to find structure that helps with interpretation and editing.</p>
+      <p class="paper-meta">2024 &middot; 15 min read</p>
+    </article>
+    <article class="post">
+      <h3><a href="blog-diffusion-vae.html">Diffusion Variational Autoencoders on Manifolds</a></h3>
+      <p>Diffusion variational autoencoders (&Delta;VAEs) for generative modeling when the latent space is a non-Euclidean manifold.</p>
+      <p class="paper-meta">2021 &middot; 30 min read</p>
+    </article>
+    <h2>Architectures and Fast Sampling</h2>
+    <article class="post">
+      <h3><a href="blog-architectures.html">Architectural Design of Diffusion and Consistency Models</a></h3>
+      <p>U-Nets and Transformers as backbones, how conditioning enters the network, architectures for structured data, and what changes when sampling is reduced to a few steps.</p>
+      <p class="paper-meta">2025 &middot; 15 min read</p>
+    </article>
+    <article class="post">
+      <h3><a href="blog-knowledge-distillation.html">Knowledge Distillation: Techniques and Applications</a></h3>
+      <p>Training a small student model to emulate a large teacher model, the loss that makes it work, and its use in diffusion generative models.</p>
+      <p class="paper-meta">2020 &middot; 10 min read</p>
+    </article>
+  </main>
+
+  <footer class="footer">Last updated December 2026.</footer>
+</body>
+</html>

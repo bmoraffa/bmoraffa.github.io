@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DS 502/MA 543 Statistical Methods for Machine Learning | Bahman Moraffah</title>
+  <meta name="description" content="Bahman Moraffah, Department of Computer Science, Data Science, and Artificial Intelligence, Worcester Polytechnic Institute. Statistical Artificial Intelligence Lab (SAIL).">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <nav class="site-nav" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a class="nav-name" href="index.html">Bahman Moraffah</a>
+      <div class="nav-links">
+        <a href="index.html" class="">Home</a>
+        <a href="research.html" class="">Research</a>
+        <a href="https://sail-lab-wpi.github.io/">SAIL</a>
+        <a href="publications.html" class="">Publications</a>
+        <a href="books.html" class="">Books</a>
+        <a href="teaching.html" class="active">Teaching</a>
+        <a href="tools.html" class="">Tools</a>
+        <a href="blog.html" class="">Blog</a>
+        <a href="service.html" class="">Service</a>
+        <a href="contact.html" class="">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <header class="page-header">
+      <p class="crumbs"><a href="teaching.html">Teaching</a> &rsaquo; Worcester Polytechnic Institute</p>
+      <h1>DS 502/MA 543 Statistical Methods for Machine Learning</h1>
+      <p class="paper-meta">Offered in Fall 2026, and in Fall 2025 as Statistical Methods for Data Science.</p>
+    </header>
+
+    <dl class="facts">
+      <dt>Term</dt><dd>Fall 2026</dd>
+      <dt>Lectures</dt><dd>Tuesday and Friday, 4 to 5.20 pm, Salisbury Labs 104</dd>
+      <dt>Instructor</dt><dd>Professor Bahman Moraffah, Unity Hall 453</dd>
+      <dt>Office Hours</dt><dd>Friday, 11 am to 12 pm, or by appointment</dd>
+      <dt>Teaching Assistant</dt><dd>Alexander Ruse. Office hours Monday 1 to 2 pm on Zoom, Tuesday 11 am to 12 pm in Unity Hall 341, and Wednesday 1 to 2 pm on Zoom</dd>
+      <dt>Email</dt><dd><a href="mailto:bmoraffah@wpi.edu">bmoraffah@wpi.edu</a>. Please begin the subject with DS 502/MA 543.</dd>
+      <dt>Course Site</dt><dd><a href="https://canvas.wpi.edu">WPI Canvas</a>, for lecture notes, assignments, announcements, and grades</dd>
+    </dl>
+
+    <h2>Course Description</h2>
+    <p>
+      This course provides a rigorous and application-driven introduction to the statistical methods most widely used
+      in modern data science. It bridges foundational statistical modeling with state-of-the-art predictive
+      techniques, preparing students to critically analyze, build, and evaluate statistical learning pipelines.
+    </p>
+    <p>
+      The course covers a wide range of topics including linear and logistic regression, resampling and
+      regularization methods, classification and clustering, dimension reduction, tree-based models, support vector
+      machines, and ensemble learning. Beyond classical techniques, we will dedicate time to exploring contemporary
+      trends in generative modeling and representation learning, offering students a glimpse into topics such as deep
+      neural networks, transformers, and diffusion models as they relate to statistical inference.
+    </p>
+    <p>
+      Throughout the course, students will apply these methods hands-on using real-world datasets in Python and/or R.
+      This is not a programming course, and code quality will not be graded, but producing reproducible,
+      interpretable results from statistical models is essential. Emphasis will be placed on understanding
+      assumptions, diagnosing models, and communicating findings clearly.
+    </p>
+
+    <h2>How We Approach This Course</h2>
+    <p>
+      This course is not just about applying statistical tools but it is about cultivating the mindset of a
+      mathematical thinker. Throughout the semester, we will work through real problems by developing models, stating
+      assumptions, proving theorems, analyzing algorithms, and building intuition from the ground up. The goal is not
+      simply to run code or interpret software output, but to understand what lies beneath.
+    </p>
+    <p>
+      While we will use Python (or R) to explore, visualize, and implement methods, the central focus will be on
+      gaining insight into how statistical models work, why they behave the way they do, and what their limitations
+      are. The foundation of this insight is mathematics, particularly linear algebra, probability, and optimization.
+    </p>
+    <blockquote class="statement">
+      &ldquo;It is better to solve one problem five different ways than to solve five problems one way.&rdquo;
+      <br><span class="small">George P&oacute;lya</span>
+    </blockquote>
+    <p>
+      Numbers, graphs, and output from a computer program are only as trustworthy as the thought that goes into
+      generating them. Software will not warn you when your assumptions are invalid, when you have overfit the data,
+      or when you have misapplied a method. That is your job, and that is what this course will help you learn to do
+      well.
+    </p>
+
+    <h2>Learning Objectives</h2>
+    <ul>
+      <li>Understand and apply key statistical learning methods, including linear models, classification algorithms, resampling strategies, and tree-based methods.</li>
+      <li>Select and tune appropriate models based on data characteristics and modeling goals, using tools such as regularization, cross-validation, and dimension reduction.</li>
+      <li>Evaluate model performance and understand limitations due to overfitting, underfitting, and data leakage.</li>
+      <li>Interpret model results, generate reproducible visualizations, and communicate insights with clarity.</li>
+      <li>Apply statistical tools using Python and/or R to analyze real-world datasets across scientific and engineering domains.</li>
+      <li>Explore and understand the role of statistical learning in modern AI systems, including ensemble methods and deep generative models such as variational autoencoders, diffusion models, and transformers.</li>
+      <li>Cultivate judgment in choosing, applying, and validating statistical methods in complex, high-dimensional settings.</li>
+    </ul>
+
+    <h2>Textbooks</h2>
+    <ul>
+      <li><strong>Primary textbook.</strong> Bahman Moraffah, <a href="books.html#gpl"><em>Geometry, Probability, and Learning, Foundations of Data Science and Machine Learning</em></a>. This text will serve as the main mathematical and conceptual reference for the course.</li>
+      <li><strong>Companion text.</strong> James, Witten, Hastie, Tibshirani, and Taylor, <a href="https://www.statlearning.com/"><em>An Introduction to Statistical Learning with Applications in Python</em></a>, Springer, 2023.</li>
+      <li><strong>Supplementary.</strong> Bahman Moraffah, <em>From Data to Inference, a Practical Guide to Statistical Learning</em>. Hastie, Tibshirani, and Friedman, <em>The Elements of Statistical Learning</em>. Abu-Mostafa, Magdon-Ismail, and Lin, <em>Learning From Data</em>.</li>
+    </ul>
+
+    <h2>Recommended Background</h2>
+    <p>
+      This course assumes a working knowledge of both probability and statistics and linear algebra, comparable to
+      MA 2611, MA 2612, and MA 2071 at WPI. A short assessment quiz at the beginning of the semester gives feedback
+      on your preparation. It is required, but it does not count toward the final grade.
+    </p>
+
+    <h2>Grading</h2>
+    <table class="plain">
+      <tr><th>Component</th><th>Weight</th></tr>
+      <tr><td>Homework, in teams of up to two</td><td>25%</td></tr>
+      <tr><td>Quizzes, individual</td><td>10%</td></tr>
+      <tr><td>Midterm exam</td><td>20%</td></tr>
+      <tr><td>Final exam</td><td>25%</td></tr>
+      <tr><td>Final project, in teams of three to five</td><td>20%</td></tr>
+    </table>
+
+    <p>
+      This course uses a fixed grading scale with no curve. Your grade will be based on how well you understand the
+      material and not on how other students perform. Students can earn extra credit by volunteering as lecture
+      scribes.
+    </p>
+
+    <h2>Exams</h2>
+    <p>
+      The midterm exam is on Tuesday, October 27, 2026 and the final exam is on Tuesday, December 8, 2026. Quizzes
+      and exams are completed individually. You may bring one double-sided cheat sheet to the midterm and two
+      double-sided cheat sheets to the final. Make-up exams and quizzes
+      are only permitted in cases of documented emergencies.
+    </p>
+
+    <h2>Final Project</h2>
+    <p>
+      The final project is designed to give you hands-on experience applying statistical and machine learning
+      techniques to real-world or synthetic datasets. You are encouraged to be creative, ambitious, and rigorous in
+      your approach. Projects are completed in teams of three to five students.
+    </p>
+    <table class="plain">
+      <tr><th>Phase</th><th>Weight</th><th>Due</th></tr>
+      <tr><td>Team formation and topic proposal</td><td>2%</td><td>September 4</td></tr>
+      <tr><td>Project abstract</td><td>2%</td><td>September 26</td></tr>
+      <tr><td>Progress report</td><td>5%</td><td>November 3</td></tr>
+      <tr><td>Final report</td><td>6%</td><td>December 3</td></tr>
+      <tr><td>Final presentation, in class</td><td>5%</td><td>December 3</td></tr>
+    </table>
+
+    <h2>Tentative Schedule</h2>
+    <table class="plain">
+      <tr><th>Week</th><th>Topics</th><th>Reading</th></tr>
+      <tr><td>1</td><td>Course overview</td><td>GPL Preface, 4.1. ISLP Ch. 1, 2.1&ndash;2.2</td></tr>
+      <tr><td>2</td><td>Review of linear algebra. Review of probability and statistics</td><td>GPL 1.1&ndash;1.6. ISLP 2.1&ndash;2.2</td></tr>
+      <tr><td>3</td><td>Linear regression I and II</td><td>GPL 4.2&ndash;4.9. ISLP 3.1, 3.3.3</td></tr>
+      <tr><td>4</td><td>Multiple linear regression. Nonlinear regression</td><td>GPL 4.9, 4.11. ISLP 3.2&ndash;3.3, 7.1&ndash;7.7</td></tr>
+      <tr><td>5</td><td>Classification. K-nearest neighbors and logistic regression</td><td>GPL 5.1&ndash;5.5. ISLP 4.1&ndash;4.3</td></tr>
+      <tr><td>6</td><td>Linear and quadratic discriminant analysis</td><td>GPL 5.7&ndash;5.9. ISLP 4.4&ndash;4.5</td></tr>
+      <tr><td>7</td><td>Cross-validation and bootstrap. Model selection techniques</td><td>GPL 8.1&ndash;8.6, 8.8. ISLP 5.1&ndash;5.2, 6.1</td></tr>
+      <tr><td>8</td><td>Regularization. Tree-based models I</td><td>GPL 8.8, 7.1&ndash;7.3. ISLP 6.2, 8.1</td></tr>
+      <tr><td>9</td><td>Fall break</td><td></td></tr>
+      <tr><td>10</td><td>Tree-based models II. Midterm review</td><td>GPL 7.4. ISLP 8.2</td></tr>
+      <tr><td>11</td><td>Midterm exam. Support vector machines</td><td>GPL 6.4&ndash;6.7. ISLP 9.1&ndash;9.3</td></tr>
+      <tr><td>12</td><td>Unsupervised learning I</td><td>GPL 9.1&ndash;9.2. ISLP 12.1, 12.4</td></tr>
+      <tr><td>13</td><td>Unsupervised learning II. Dimension reduction I</td><td>GPL 9.3, 10.1. ISLP 12.2, 12.4</td></tr>
+      <tr><td>14</td><td>Dimension reduction II. Introduction to deep learning</td><td>GPL 10.1, 12.2&ndash;12.7. ISLP 10.1&ndash;10.2</td></tr>
+      <tr><td>15</td><td>Introduction to generative models</td><td>Instructor notes</td></tr>
+      <tr><td>16</td><td>Final exam review. Project presentations</td><td></td></tr>
+      <tr><td>17</td><td>Final exam</td><td></td></tr>
+    </table>
+
+    <p class="small">GPL is Geometry, Probability, and Learning. ISLP is An Introduction to Statistical Learning with Applications in Python.</p>
+
+    <h2>Course Policies</h2>
+    <h3>Homework</h3>
+    <p>
+      Collaboration is encouraged for homework assignments. You may work in teams of up to two students, and you must
+      clearly indicate the names of your collaborators on each submitted assignment. While discussion and
+      brainstorming are encouraged, each team must write and submit their own work independently.
+    </p>
+    <h3>Late Assignments</h3>
+    <p>
+      Timely submission of work is essential. In general, late assignments will not be accepted. Work submitted
+      within 24 hours of the deadline receives a 10% penalty, work submitted within 48 hours receives a 30% penalty,
+      and work submitted more than 48 hours late is not accepted. If an emergency arises, or you anticipate a
+      conflict ahead of time, please contact me as soon as possible.
+    </p>
+    <h3>Attendance</h3>
+    <p>
+      Attendance is strongly encouraged but not mandatory. Class participation and presence are essential to staying
+      on track and benefiting from discussions.
+    </p>
+    <h3>Academic Honesty</h3>
+    <p>
+      All students are expected to uphold the WPI Academic Honesty Policy. All quizzes and exams must be completed
+      individually. Teams may discuss ideas across groups, but no code, plots, or text may be shared between teams.
+      When in doubt, ask the instructor or TA before proceeding.
+    </p>
+    <h3>Accommodations</h3>
+    <p>
+      WPI is committed to providing equal access to academic programs for all students. If you have a documented
+      disability and require accommodations, please contact the Office of Accessibility Services as soon as
+      possible. If you anticipate missing class or an assignment due to a religious observance, please inform me at
+      least one week in advance. In the event of a medical, family, or personal emergency, contact me as soon as
+      possible so that appropriate accommodations can be arranged.
+    </p>
+  </main>
+
+  <footer class="footer">Last updated December 2026.</footer>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Deep Dive into Diffusion Models: Forward and Reverse Processes | Bahman Moraffah</title>
+  <meta name="description" content="The forward and reverse processes of continuous-time diffusion models, and how they are used to train a model and generate data.">
+  <link rel="stylesheet" href="assets/style.css">
+  <script>
+    window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+  <nav class="site-nav" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a class="nav-name" href="index.html">Bahman Moraffah</a>
+      <div class="nav-links">
+        <a href="index.html" class="">Home</a>
+        <a href="research.html" class="">Research</a>
+        <a href="https://sail-lab-wpi.github.io/">SAIL</a>
+        <a href="publications.html" class="">Publications</a>
+        <a href="books.html" class="">Books</a>
+        <a href="teaching.html" class="">Teaching</a>
+        <a href="tools.html" class="">Tools</a>
+        <a href="blog.html" class="active">Blog</a>
+        <a href="service.html" class="">Service</a>
+        <a href="contact.html" class="">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <header class="page-header">
+      <p class="crumbs"><a href="blog.html">Blog</a> &rsaquo; Foundations of Diffusion Models</p>
+      <h1>A Deep Dive into Diffusion Models: Forward and Reverse Processes</h1>
+      <p class="paper-meta">Bahman Moraffah &middot; 2021 &middot; 20 min read</p>
+    </header>
+
+    <article class="post-body">
+<p class="lead">The forward and reverse processes of continuous-time diffusion models, and how they are used to train a model and generate data.</p>
+
+<h2>Forward Process</h2>
+<p>Continuous-time diffusion models transform data \( x \) drawn from a distribution \( p_\text{data}(x) \) through a variance-preserving Markov process known as the forward process. The forward process introduces noise to the data over a sequence of continuous time steps \( \lambda \in [ \lambda_{\text{min}}, \lambda_{\text{max}}] \), \( \lambda_{\text{min}} \lt \lambda_{\text{max}} \),</p>
+<p class="eq">\[
+ q(z_\lambda|x) = \mathcal{N}(\alpha_\lambda x, \sigma_\lambda^2 I),
+ \]</p>
+<p>where \( \alpha_\lambda^2 = \frac{1}{1 + e^{-\lambda}} \) and \( \sigma_\lambda^2 = 1 - \alpha_\lambda^2 \). For intermediate values of \( \lambda \), i.e., transitioning from one noise level to a higher one, the transition is modeled as</p>
+<p class="eq">\[
+ q(z_\lambda|z_{\lambda'}) = \mathcal{N}\left(\left(\frac{\alpha_\lambda}{\alpha_{\lambda'}}\right) z_{\lambda'}, \sigma_{\lambda|\lambda'}^2 I\right),
+ \]</p>
+<p>where \( \sigma_{\lambda|\lambda'}^2 = (1 - e^{\lambda-\lambda'})\sigma_\lambda^2 \) and \( \lambda \lt \lambda' \), which means the forward process goes in the direction of decreasing \( \lambda \). Conditioning on \( x \), the forward process is</p>
+<p class="eq">\[
+ q(z_{\lambda'}|z_{\lambda}, x) = \mathcal{N}(\mu_{\lambda'|\lambda}(z_{\lambda}, x), \sigma^2_{\lambda'|\lambda} I),
+ \]</p>
+<p>where \( \mu_{\lambda'|\lambda}(z_{\lambda}, x) = e^{\lambda - \lambda'}\left(\frac{\alpha_{\lambda'}}{\alpha_{\lambda}} z_{\lambda} + (1 - e^{\lambda - \lambda'})\alpha_{\lambda'} x\right)\), and \( \sigma_{\lambda|\lambda'}^2 = (1 - e^{\lambda-\lambda'})\sigma_\lambda^2 \), decreasing \( \lambda \).</p>
+<h2>Reverse Process</h2>
+<p>The reverse process is described by Gaussian transitions to generate samples progressively from standard Gaussian noise, \(p_\theta(z_{\lambda_\text{min}}) \sim \mathcal{N}(0,I)\), and uses neural networks to parameterize the reverse process,</p>
+<p class="eq">\[
+ p_\theta(z_{\lambda'}|z_\lambda) = \mathcal{N}(\tilde{\mu}_{\lambda'|\lambda}(z_\lambda, x_\theta(z_\lambda, \lambda)), (\tilde{\sigma}^2_{\lambda'|\lambda})^{1-\nu}(\sigma^2_{\lambda'|\lambda})^\nu),
+ \]</p>
+<p>where \(x_\theta(z_\lambda, \lambda) = \frac{z_\lambda - \sigma_\lambda \epsilon_\theta(z_\lambda, \lambda)}{\alpha_\lambda}\) is the network&rsquo;s estimate of the original data \(x\) given a particular noisy observation \(z_\lambda\), \( \epsilon_\theta(z_\lambda, \lambda) \) is another neural network or the same network with different outputs, predicting the noise component added at the diffusion step characterized by \( \lambda \), and \( \sigma_\lambda \) and \( \alpha_\lambda \) are the coefficients that define how the noise scales and the data is attenuated during the forward process at noise level \( \lambda \). The variance \( \sigma^2_{\lambda'| \lambda}\) for the reverse transition from \(z_\lambda\) to \(z_{\lambda'}\), where \( \lambda' > \lambda\) indicates a move towards lower noise levels, can be a function of the variances at each of these noise levels,</p>
+<p class="eq">\[
+ \Sigma_{\lambda'| \lambda} = \exp((1-\nu) \log \tilde{\sigma}^2_{\lambda'|\lambda} + \nu \log \sigma^2_{\lambda'|\lambda}),
+ \]</p>
+<p>where \( \Sigma_{\lambda'| \lambda}\) is the interpolated variance, as discussed in <a href="#references">[2]</a>. The hyperparameter \( \nu\) weights how much the direct step variance versus the target level variance contributes to the transition. It is worth emphasizing that inference runs over an increasing sequence of \( \lambda\), from higher noise to low noise and clean data.</p>
+<h2>Training the Model</h2>
+<p>To train this model, we minimize the discrepancy between the noise added in the forward process and the noise estimated by the model,</p>
+<p class="eq">\[
+ \mathbb{E}_{\epsilon \sim \mathcal{N}(0, I), \lambda\sim p(\lambda)} \left[ \| \epsilon_{\theta}(z_{\lambda}, \lambda) - \epsilon \|_2^2 \right],
+ \]</p>
+<p>where \( p(\lambda) \) is a distribution over \([\lambda_\text{min}, \lambda_\text{max} ]\), \(\epsilon\) is the noise used in the forward process, \( \epsilon_{\theta}(z_{\lambda}, \lambda) \) is the model estimate of this noise, and \(z_\lambda = \alpha_\lambda x + \sigma_\lambda \epsilon\). This is a form of denoising score matching that helps the model learn to reverse the noise addition accurately. The distribution of \( \lambda \) can affect the training dynamics and the focus on different noise levels. A specific scheduling, such as the cosine noise schedule, modulates \( \lambda \) values across the training and influences the distribution and variance of the noise levels encountered. Uniform distribution on \(\lambda\) results in the objective being proportional to the variational lower bound on the marginal log likelihood of the latent variable model.</p>
+<h2>Model Inference</h2>
+<p>Once trained, sampling from the model involves running the reverse process using the predicted noise values to progressively denoise the data. This process uses Langevin dynamics where samples are drawn progressively closer to the distribution of the original dataset \( p_\text{data}(x)\).</p>
+<h2 id="references">References</h2>
+<ol class="refs">
+<li>J. Ho, A. Jain, and P. Abbeel. <a href="https://arxiv.org/abs/2006.11239">Denoising diffusion probabilistic models</a>. NeurIPS, 2020.</li>
+<li>A. Q. Nichol and P. Dhariwal. <a href="https://arxiv.org/abs/2102.09672">Improved denoising diffusion probabilistic models</a>. ICML, 2021.</li>
+<li>Y. Song, J. Sohl-Dickstein, D. P. Kingma, A. Kumar, S. Ermon, and B. Poole. <a href="https://arxiv.org/abs/2011.13456">Score-based generative modeling through stochastic differential equations</a>. ICLR, 2021.</li>
+<li>J. Sohl-Dickstein, E. Weiss, N. Maheswaranathan, and S. Ganguli. <a href="https://arxiv.org/abs/1503.03585">Deep unsupervised learning using nonequilibrium thermodynamics</a>. ICML, 2015.</li>
+</ol>
+    </article>
+
+    <p class="post-nav"><a href="blog-girsanov.html">Girsanov&rsquo;s Theorem: Intuition and Uses</a> &rarr;<br><a href="blog.html">All posts</a></p>
+  </main>
+
+  <footer class="footer">Last updated December 2026.</footer>
+</body>
+</html>

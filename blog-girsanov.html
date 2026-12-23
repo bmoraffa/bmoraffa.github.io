@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Girsanov&#x27;s Theorem: Intuition and Uses | Bahman Moraffah</title>
+  <meta name="description" content="Change the measure, change the drift: how exponential tilting turns biased paths into driftless Brownian motion.">
+  <link rel="stylesheet" href="assets/style.css">
+  <script>
+    window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+  <nav class="site-nav" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a class="nav-name" href="index.html">Bahman Moraffah</a>
+      <div class="nav-links">
+        <a href="index.html" class="">Home</a>
+        <a href="research.html" class="">Research</a>
+        <a href="https://sail-lab-wpi.github.io/">SAIL</a>
+        <a href="publications.html" class="">Publications</a>
+        <a href="books.html" class="">Books</a>
+        <a href="teaching.html" class="">Teaching</a>
+        <a href="tools.html" class="">Tools</a>
+        <a href="blog.html" class="active">Blog</a>
+        <a href="service.html" class="">Service</a>
+        <a href="contact.html" class="">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <header class="page-header">
+      <p class="crumbs"><a href="blog.html">Blog</a> &rsaquo; Foundations of Diffusion Models</p>
+      <h1>Girsanov&rsquo;s Theorem: Intuition and Uses</h1>
+      <p class="paper-meta">Bahman Moraffah &middot; 2025 &middot; 8 min read</p>
+    </header>
+
+    <article class="post-body">
+<p class="lead">Change the measure, change the drift: how exponential tilting turns biased paths into driftless Brownian motion.</p>
+
+<p>
+ Girsanov’s theorem lets you <em>reweight path probabilities</em> so a process that had a drift can be viewed as one <em>without</em> that drift (or with a different drift). It’s the continuous-time version of changing the bias of a random walk by tilting likelihoods.
+ </p>
+<h2 id="what-it-is">What It’s About</h2>
+<p>Girsanov’s theorem says you can <em>tilt</em> probabilities so that a process that had a drift can be seen, under a new measure, as one with a modified drift (often zero). In continuous time, it’s how we “change the measure” so that Brownian motion gains or loses a drift.</p>
+<h2 id="intuition">Intuition</h2>
+<p>Imagine a biased-coin random walk. If the coin favors heads, paths that go up are more likely. By <em>reweighting</em> each path with a likelihood ratio (importance sampling), you can make those same paths look as if they were generated with a different bias. Girsanov is the Brownian-motion analogue: multiply path weights by an <em>exponential martingale</em> so the apparent drift changes.</p>
+<p>“Tilting toward up-moves” corresponds to multiplying by an exponential factor that depends on how much the path moved up. After reweighting, the same raw squiggles behave, under the new lens, like a Brownian motion with the drift you want.</p>
+<h2 id="statement">Classic 1D Statement (Minimal Form)</h2>
+<blockquote class="statement">
+ Let \( (W_t)_{t\ge0} \) be a standard Brownian motion under \( \mathbb P \). Take an adapted process \( \theta_t \) satisfying a mild integrability condition (e.g. <em>Novikov’s condition</em>):
+ \[
+ \mathbb E_{\mathbb P}\!\left[\exp\!\Big(\tfrac12\!\int_0^T \theta_s^2\,ds\Big)\right] \lt \infty.
+ \]
+ Define the <strong>exponential martingale</strong> (likelihood ratio)
+ \[
+ Z_t = \exp\!\Big(\,\int_0^t \theta_s\, dW_s \;-\; \tfrac12\!\int_0^t \theta_s^2\, ds\Big).
+ \]
+ Use \(Z_t\) to define a new measure \( \mathbb Q \) on \( \mathcal F_t \) by \( \frac{d\mathbb Q}{d\mathbb P}\big|_{\mathcal F_t} = Z_t \).
+ Then
+ \[
+ \widetilde W_t := W_t - \int_0^t \theta_s\, ds
+ \]
+ is a standard Brownian motion under \( \mathbb Q \).
+ </blockquote>
+<p><em>Translation:</em> subtracting \( \int \theta\,ds \) from \( W \) removes the drift \( \int\theta\,ds \) once you look under the reweighted probabilities \( \mathbb Q \).</p>
+<h2 id="sde">How It Changes an SDE</h2>
+<p>If under \( \mathbb P \)
+ \[
+ dX_t = b_t\,dt + \sigma_t\, dW_t,
+ \]
+ apply Girsanov with the same \(Z_t\). Under \( \mathbb Q \), \( dW_t = d\widetilde W_t + \theta_t\,dt \), so
+ \[
+ dX_t = \big(b_t + \sigma_t \theta_t\big) dt + \sigma_t\, d\widetilde W_t.
+ \]
+ Choosing \( \theta_t = -\sigma_t^{-1} b_t \) (when invertible) kills the drift:
+ \[
+ dX_t = \sigma_t\, d\widetilde W_t \quad \text{under } \mathbb Q.
+ \]
+ </p>
+<h2 id="example">A Tiny Concrete Example</h2>
+<blockquote class="statement">
+ Let \( X_t = W_t + \mu t \) under \( \mathbb P \) (so \( dX_t = \mu\,dt + dW_t \)). Take \( \theta \equiv -\mu \). Then
+ \[
+ Z_t = \exp\!\Big(-\mu W_t - \tfrac12 \mu^2 t\Big), \qquad
+ \widetilde W_t = W_t - \!\int_0^t (-\mu)\,ds = W_t + \mu t.
+ \]
+ Under \( \mathbb Q \), \( \widetilde W \) is Brownian and \( X_t = \widetilde W_t \) has <em>no drift</em>.
+ </blockquote>
+<h2 id="why-useful">Why It’s Useful</h2>
+<ul>
+<li><strong>Risk-neutral pricing (quant finance):</strong> For \( dS_t/S_t = \mu\,dt + \sigma\,dW_t \), choose \( \theta = -(\mu - r)/\sigma \). Under the risk-neutral \( \mathbb Q \), \( dS_t/S_t = r\,dt + \sigma\,d\widetilde W_t \). Discounted prices become martingales.</li>
+<li><strong>Filtering and statistics:</strong> Treat different drift hypotheses via likelihood ratios; enables maximum likelihood for SDE parameters.</li>
+<li><strong>Rare-event simulation:</strong> Importance sampling with the right exponential tilt reduces variance.</li>
+ </ul>
+<h2 id="cant-do">What It Cannot Do</h2>
+<ul>
+<li>It <strong>doesn’t change volatility</strong> or quadratic variation. Roughness stays the same; only drift shifts.</li>
+<li>It <strong>can’t create or remove jumps</strong>. Jump processes need extra machinery.</li>
+<li>Needs <strong>absolute continuity</strong> (conditions like Novikov/Kazamaki). Wild drifts can break the change of measure.</li>
+ </ul>
+<h2 id="proof">Proof Sketch You Can Hold Onto</h2>
+<ol>
+<li>Define \(Z_t\); check via Itô that it’s a martingale (under Novikov).</li>
+<li>Use \(Z_t\) as the Radon–Nikodym derivative to define \( \mathbb Q \).</li>
+<li>Show \( \widetilde W_t = W_t - \!\int_0^t \theta_s ds \) has zero \( \mathbb Q \)-drift and quadratic variation \( \langle \widetilde W \rangle_t = t \).</li>
+<li>Invoke <em>Lévy’s characterization</em>: that makes \( \widetilde W \) Brownian under \( \mathbb Q \).</li>
+ </ol>
+<h2 id="eli5">Mental Picture</h2>
+<p>You’re wearing tinted glasses that favor “up” paths. Put on a different tint, multiply each path’s weight by a simple exponential, and the same squiggles now <em>look</em> like they were drawn with no up-bias. That’s Girsanov.</p>
+<p class="note">
+ <strong>Further reading.</strong> For multi-dimensional and jump-diffusion versions, look up Girsanov’s theorem for continuous local martingales, Kazamaki’s condition, and the Girsanov–Meyer theorem.
+ </p>
+    </article>
+
+    <p class="post-nav">&larr; <a href="blog-diffusion-models.html">A Deep Dive into Diffusion Models: Forward and Reverse Processes</a><br><a href="blog-latent-diffusion.html">Latent Diffusion Models</a> &rarr;<br><a href="blog.html">All posts</a></p>
+  </main>
+
+  <footer class="footer">Last updated December 2026.</footer>
+</body>
+</html>

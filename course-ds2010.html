@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DS 2010 Modeling and Data Analysis | Bahman Moraffah</title>
+  <meta name="description" content="Bahman Moraffah, Department of Computer Science, Data Science, and Artificial Intelligence, Worcester Polytechnic Institute. Statistical Artificial Intelligence Lab (SAIL).">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <nav class="site-nav" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a class="nav-name" href="index.html">Bahman Moraffah</a>
+      <div class="nav-links">
+        <a href="index.html" class="">Home</a>
+        <a href="research.html" class="">Research</a>
+        <a href="https://sail-lab-wpi.github.io/">SAIL</a>
+        <a href="publications.html" class="">Publications</a>
+        <a href="books.html" class="">Books</a>
+        <a href="teaching.html" class="active">Teaching</a>
+        <a href="tools.html" class="">Tools</a>
+        <a href="blog.html" class="">Blog</a>
+        <a href="service.html" class="">Service</a>
+        <a href="contact.html" class="">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <header class="page-header">
+      <p class="crumbs"><a href="teaching.html">Teaching</a> &rsaquo; Worcester Polytechnic Institute</p>
+      <h1>DS 2010 Modeling and Data Analysis</h1>
+      <p class="paper-meta">Offered in Spring 2027 (C Term and D Term) and Spring 2026 (D Term).</p>
+    </header>
+
+    <dl class="facts">
+      <dt>Term</dt><dd>Spring 2027, C Term</dd>
+      <dt>Lectures</dt><dd>Monday and Thursday, 12 to 1.50 pm, Unity Hall 420</dd>
+      <dt>Instructor</dt><dd>Professor Bahman Moraffah, Unity Hall 453</dd>
+      <dt>Office Hours</dt><dd>Monday, 11 am to 12 pm</dd>
+      <dt>Teaching Assistants</dt><dd>Chad Hucey and Allie Lopez</dd>
+      <dt>Email</dt><dd><a href="mailto:bmoraffah@wpi.edu">bmoraffah@wpi.edu</a></dd>
+      <dt>Course Site</dt><dd><a href="https://canvas.wpi.edu">WPI Canvas</a>, for lecture notes, assignments, announcements, and grades</dd>
+    </dl>
+
+    <h2>Course Description</h2>
+    <p>
+      DS 2010 introduces model- and data-driven ways of working with data, with an emphasis on understanding how
+      statistical and computational tools are used in practice. The course covers ideas from applied statistics,
+      linear algebra, optimization, and machine learning, and focuses on how these ideas come together when analyzing
+      real data. Students study regression, classification, clustering, and dimension reduction, along with the role
+      of eigenvalues and singular value decomposition in identifying structure in high-dimensional settings.
+      Throughout, attention is paid to how modeling choices affect interpretation and predictive performance.
+    </p>
+    <p>
+      The course emphasizes hands-on data analysis, however, this is not a programming course and time will not be
+      spent teaching coding itself. Computational tools are used as a means to explore data, implement models, and
+      support analysis, rather than as an object of study. Students work with real datasets to explore, clean, and
+      visualize data, assess uncertainty, and evaluate models using appropriate validation techniques. By the end of
+      the course, students should be comfortable moving from a data question to a coherent analysis and a clear
+      explanation of the conclusions.
+    </p>
+
+    <h2>How We Approach This Course</h2>
+    <p>
+      This course is not just about applying statistical tools but it is about cultivating the mindset of a
+      mathematical thinker. Throughout the semester, we will work through real problems by developing models, stating
+      assumptions, proving theorems, analyzing algorithms, and building intuition from the ground up. The goal is not
+      simply to run code or interpret software output, but to understand what lies beneath.
+    </p>
+    <p>
+      While we will use Python (or R) to explore, visualize, and implement methods, the central focus will be on
+      gaining insight into how statistical models work, why they behave the way they do, and what their limitations
+      are. The foundation of this insight is mathematics, particularly linear algebra, probability, and optimization.
+    </p>
+    <blockquote class="statement">
+      &ldquo;It is better to solve one problem five different ways than to solve five problems one way.&rdquo;
+      <br><span class="small">George P&oacute;lya</span>
+    </blockquote>
+    <p>
+      Numbers, graphs, and output from a computer program are only as trustworthy as the thought that goes into
+      generating them. Software will not warn you when your assumptions are invalid, when you have overfit the data,
+      or when you have misapplied a method. That is your job, and that is what this course will help you learn to do
+      well.
+    </p>
+
+    <h2>Learning Objectives</h2>
+    <ul>
+      <li>Understand key concepts in linear algebra (vectors, matrices, singular value decomposition), and apply these concepts to problems in data science.</li>
+      <li>Understand key concepts in probability and statistics (mean, variance, normal distribution).</li>
+      <li>Use tools such as linear regression, logistic regression, trees, and related methods for making predictions from data.</li>
+      <li>Explain the pros and cons of various approaches.</li>
+      <li>Avoid common pitfalls such as overfitting and data snooping.</li>
+    </ul>
+
+    <h2>Textbooks</h2>
+    <ul>
+      <li><strong>Primary textbook.</strong> Bahman Moraffah, <a href="books.html#gpl"><em>Geometry, Probability, and Learning, Foundations of Data Science and Machine Learning, Volume I</em></a>. This text provides the mathematical and conceptual foundation for the course, with emphasis on geometry, probability, and modeling principles that underlie modern data science methods.</li>
+      <li><strong>Supplementary textbook.</strong> James, Witten, Hastie, Tibshirani, and Taylor, <a href="https://www.statlearning.com/"><em>An Introduction to Statistical Learning with Applications in Python</em></a>, Springer, 2023.</li>
+      <li><strong>Additional reference.</strong> Goodfellow, Bengio, and Courville, <a href="https://www.deeplearningbook.org"><em>Deep Learning</em></a>, MIT Press.</li>
+    </ul>
+
+    <h2>Recommended Background</h2>
+    <p>
+      Data science basics equivalent to DS 1010, applied statistics and regression equivalent to MA 2611 and MA 2612,
+      and the ability to write computer programs in a scientific language equivalent to a CS programming course at
+      the CS 1000 or CS 2000 level are assumed.
+    </p>
+
+    <h2>Grading</h2>
+    <table class="plain">
+      <tr><th>Component</th><th>Weight</th></tr>
+      <tr><td>Homework, four assignments in teams of up to two</td><td>20%</td></tr>
+      <tr><td>Midterm exam</td><td>20%</td></tr>
+      <tr><td>Final project, in teams of three to five</td><td>30%</td></tr>
+      <tr><td>Final exam</td><td>30%</td></tr>
+    </table>
+
+    <p>
+      This course uses a fixed grading scale with no curve. Your grade will be based on how well you understand the
+      material and not on how other students perform.
+    </p>
+
+    <h2>Exams</h2>
+    <p>
+      The midterm exam is in class on February 1, 2027 and the final exam is in class on March 4, 2027. Exams are
+      closed-book and closed-note, except for the permitted handwritten cheat sheets, one double-sided sheet for the
+      midterm and two for the final. Make-up exams are only permitted in cases of documented emergencies.
+    </p>
+
+    <h2>Final Project</h2>
+    <p>
+      The final project is designed to give you hands-on experience applying statistical and machine learning
+      techniques to real-world or synthetic datasets. You are encouraged to be creative, ambitious, and rigorous in
+      your approach. Projects are completed in teams of three to five students, and all group members are required
+      to contribute equally to the project.
+    </p>
+    <table class="plain">
+      <tr><th>Phase</th><th>Points</th><th>Due</th></tr>
+      <tr><td>Team formation and topic proposal</td><td>10</td><td>January 25</td></tr>
+      <tr><td>Project proposal</td><td>25</td><td>February 11</td></tr>
+      <tr><td>Final project report</td><td>40</td><td>March 1</td></tr>
+      <tr><td>Project presentation, 7 to 8 minutes in class</td><td>25</td><td>March 1</td></tr>
+    </table>
+
+    <h2>Tentative Schedule</h2>
+    <table class="plain">
+      <tr><th>Meeting</th><th>Topic</th><th>Reading</th></tr>
+      <tr><td>1</td><td>Course introduction and statistical learning overview</td><td>GPL Preface, 4.1. ISL 2.1&ndash;2.2</td></tr>
+      <tr><td>2</td><td>Linear algebra foundations</td><td>GPL 1.1&ndash;1.2</td></tr>
+      <tr><td>3</td><td>Probability and statistics</td><td>GPL 1.3&ndash;1.4, 1.6</td></tr>
+      <tr><td>4</td><td>Prediction error, train and test error</td><td>GPL 4.5&ndash;4.8, 8.1&ndash;8.2. ISL 2.2, 5.1</td></tr>
+      <tr><td>5</td><td>Project overview and midterm review</td><td></td></tr>
+      <tr><td>6</td><td>Midterm exam</td><td></td></tr>
+      <tr><td>7</td><td>Linear regression</td><td>GPL 4.3&ndash;4.5, 4.9. ISL 3.1&ndash;3.2</td></tr>
+      <tr><td>8</td><td>Nonlinear regression, feature engineering, normalization</td><td>GPL 4.11, 5.4, 8.3. ISL 3.3, 7.1&ndash;7.4</td></tr>
+      <tr><td>9</td><td>Classification</td><td>GPL 5.1&ndash;5.9. ISL 4.1&ndash;4.5</td></tr>
+      <tr><td>10</td><td>Tree-based models and dimension reduction (PCA)</td><td>GPL 7.1&ndash;7.4, 10.1. ISL 8.1&ndash;8.2, 12.2</td></tr>
+      <tr><td>11</td><td>Introduction to deep learning</td><td>GPL 12.2&ndash;12.10. ISL 10.1&ndash;10.2, 10.7</td></tr>
+      <tr><td>12</td><td>Final exam review</td><td></td></tr>
+      <tr><td>13</td><td>Project presentations</td><td></td></tr>
+      <tr><td>14</td><td>Final exam</td><td></td></tr>
+    </table>
+
+    <p class="small">GPL is Geometry, Probability, and Learning, Volume I. ISL is An Introduction to Statistical Learning with Applications in Python.</p>
+
+    <h2>Course Policies</h2>
+    <h3>Homework</h3>
+    <p>
+      Collaboration is encouraged for homework assignments. You may work in teams of up to two students, and you must
+      clearly indicate the names of your collaborators on each submitted assignment. While discussion and
+      brainstorming are encouraged, each team must write and submit their own work independently.
+    </p>
+    <h3>Late Assignments</h3>
+    <p>
+      Timely submission of work is essential. In general, late assignments will not be accepted. Work submitted
+      within 24 hours of the deadline receives a 10% penalty, work submitted within 48 hours receives a 30% penalty,
+      and work submitted more than 48 hours late is not accepted. If an emergency arises, or you anticipate a
+      conflict ahead of time, please contact me as soon as possible.
+    </p>
+    <h3>Attendance</h3>
+    <p>
+      Attendance is strongly encouraged but not mandatory. Class participation and presence are essential to staying
+      on track and benefiting from discussions.
+    </p>
+    <h3>Academic Honesty</h3>
+    <p>
+      All students are expected to uphold the WPI Academic Honesty Policy. All quizzes and exams must be completed
+      individually. Teams may discuss ideas across groups, but no code, plots, or text may be shared between teams.
+      When in doubt, ask the instructor or TA before proceeding.
+    </p>
+    <h3>Generative AI</h3>
+    <p>
+      The use of generative AI tools is strictly prohibited during the midterm and final exams. For homework and
+      projects, responsible and transparent use of generative AI is permitted. If you choose to use such tools, you
+      must clearly indicate which tools you used and in what way, include the exact prompts or queries submitted to
+      the tool, and explain how you validated and edited the generated content.
+    </p>
+    <h3>Accommodations</h3>
+    <p>
+      WPI is committed to providing equal access to academic programs for all students. If you have a documented
+      disability and require accommodations, please contact the Office of Accessibility Services as soon as
+      possible. If you anticipate missing class or an assignment due to a religious observance, please inform me at
+      least one week in advance. In the event of a medical, family, or personal emergency, contact me as soon as
+      possible so that appropriate accommodations can be arranged.
+    </p>
+  </main>
+
+  <footer class="footer">Last updated December 2026.</footer>
+</body>
+</html>

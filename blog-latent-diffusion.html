@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Latent Diffusion Models | Bahman Moraffah</title>
+  <meta name="description" content="Latent diffusion models (LDMs) run the diffusion process in a learned latent space, which makes generation more efficient and better suited to high-dimensional data.">
+  <link rel="stylesheet" href="assets/style.css">
+  <script>
+    window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+  <nav class="site-nav" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a class="nav-name" href="index.html">Bahman Moraffah</a>
+      <div class="nav-links">
+        <a href="index.html" class="">Home</a>
+        <a href="research.html" class="">Research</a>
+        <a href="https://sail-lab-wpi.github.io/">SAIL</a>
+        <a href="publications.html" class="">Publications</a>
+        <a href="books.html" class="">Books</a>
+        <a href="teaching.html" class="">Teaching</a>
+        <a href="tools.html" class="">Tools</a>
+        <a href="blog.html" class="active">Blog</a>
+        <a href="service.html" class="">Service</a>
+        <a href="contact.html" class="">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <header class="page-header">
+      <p class="crumbs"><a href="blog.html">Blog</a> &rsaquo; Variants of Diffusion Models</p>
+      <h1>Latent Diffusion Models</h1>
+      <p class="paper-meta">Bahman Moraffah &middot; 2021 &middot; 10 min read</p>
+    </header>
+
+    <article class="post-body">
+<p class="lead">Latent diffusion models (LDMs) run the diffusion process in a learned latent space, which makes generation more efficient and better suited to high-dimensional data.</p>
+
+<h2>Introduction</h2>
+<p>Latent diffusion models (LDMs) are a class of generative models that move the diffusion process into a latent space. A standard diffusion model denoises a sample from a simple noise distribution, such as a Gaussian, into a sample from the data distribution, guided by a learned denoising function. An LDM does the same thing in a compressed latent space, which makes training and sampling much cheaper and handles high-dimensional data such as images better [1].</p>
+
+<h2>Overview</h2>
+<p>The core idea is to learn a mapping between the data space and a lower-dimensional latent space. Let \(X\) denote the data space and \(Z\) the latent space. The mapping consists of an encoder \(E: X \rightarrow Z\) and a decoder \(D: Z \rightarrow X\).</p>
+<p>The diffusion process in the latent space has a forward process and a reverse process. The forward process gradually adds noise to a latent variable \(z_0 = E(x)\) to produce a sequence of increasingly noisy latents \(z_1, z_2, \ldots, z_T\). It is a Markov chain with transition probabilities \(q(z_{t}|z_{t-1})\).</p>
+<p>The reverse process denoises the latent variables back to the original signal. It is a reverse Markov chain with transition probabilities \(p_\theta(z_{t-1}|z_t)\), where \(\theta\) are the parameters learned during training.</p>
+
+<h2>Training</h2>
+<p>Training has two stages. In the first stage the encoder and decoder are trained as a regularized autoencoder. With a KL regularizer, the loss has a reconstruction term and a KL-divergence term, as in a variational autoencoder (VAE):</p>
+<p class="eq">\[\mathcal{L}_{\text{AE}} = -\mathbb{E}_{q(z|x)}[\log p(x|z)] + \beta \cdot D_{KL}(q(z|x) \,\|\, p(z)),\]</p>
+<p>where \(x\) is a data sample, \(z\) is its latent representation, \(p(x|z)\) is the likelihood of the data given the latent (the decoder), \(q(z|x)\) is the approximate posterior (the encoder), \(p(z)\) is the prior over the latents, and \(\beta\) is a small weight that controls the trade-off between the two terms.</p>
+<p>In the second stage the autoencoder is frozen and a diffusion model is trained on the latents. With \(z_t = \alpha_t z_0 + \sigma_t \epsilon\) and optional conditioning information \(c\), the parameters \(\theta\) minimize the noise-prediction loss</p>
+<p class="eq">\[\mathcal{L}_{\text{LDM}}(\theta) = \mathbb{E}_{z_0 = E(x),\, \epsilon \sim \mathcal{N}(0, I),\, t}\left[ \| \epsilon - \epsilon_\theta(z_t, t, c) \|_2^2 \right].\]</p>
+
+<h2>Conditional Generation with LDMs</h2>
+<ol class="algo">
+<li><strong>Encoding.</strong> Encode data samples into the latent space with the encoder \(E\): \( z_0 = E(x) \).</li>
+<li><strong>Diffusion.</strong> Apply forward diffusion to obtain the noisy latents \(z_1, z_2, \ldots, z_T\).</li>
+<li><strong>Conditioned denoising.</strong> Train the reverse process to denoise the latents back toward \(z_0\) given the condition \(c\), which enters the denoising network through cross-attention: \( z_{t-1} \sim p_\theta(z_{t-1}|z_t, c) \).</li>
+<li><strong>Optimization.</strong> Update the parameters \(\theta\) by minimizing \(\mathcal{L}_{\text{LDM}}(\theta)\) with gradient descent.</li>
+<li><strong>Decoding.</strong> At sampling time, start from \(z_T \sim \mathcal{N}(0, I)\), run the reverse process down to \(z_0\), and decode the result: \( \hat{x} = D(z_0) \).</li>
+</ol>
+<h2 id="references">References</h2>
+<ol class="refs">
+<li>R. Rombach, A. Blattmann, D. Lorenz, P. Esser, and B. Ommer. <a href="https://arxiv.org/abs/2112.10752">High-resolution image synthesis with latent diffusion models</a>. CVPR, 2022.</li>
+</ol>
+    </article>
+
+    <p class="post-nav">&larr; <a href="blog-girsanov.html">Girsanov&rsquo;s Theorem: Intuition and Uses</a><br><a href="blog-energy-based-conditional-diffusion.html">Energy-based Conditional Diffusion Models</a> &rarr;<br><a href="blog.html">All posts</a></p>
+  </main>
+
+  <footer class="footer">Last updated December 2026.</footer>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Architectural Design of Diffusion and Consistency Models | Bahman Moraffah</title>
+  <meta name="description" content="U-Nets and Transformers as backbones, how conditioning enters the network, architectures for structured data, and what changes when sampling is reduced to a few steps.">
+  <link rel="stylesheet" href="assets/style.css">
+  <script>
+    window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+  <nav class="site-nav" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a class="nav-name" href="index.html">Bahman Moraffah</a>
+      <div class="nav-links">
+        <a href="index.html" class="">Home</a>
+        <a href="research.html" class="">Research</a>
+        <a href="https://sail-lab-wpi.github.io/">SAIL</a>
+        <a href="publications.html" class="">Publications</a>
+        <a href="books.html" class="">Books</a>
+        <a href="teaching.html" class="">Teaching</a>
+        <a href="tools.html" class="">Tools</a>
+        <a href="blog.html" class="active">Blog</a>
+        <a href="service.html" class="">Service</a>
+        <a href="contact.html" class="">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <header class="page-header">
+      <p class="crumbs"><a href="blog.html">Blog</a> &rsaquo; Architectures and Fast Sampling</p>
+      <h1>Architectural Design of Diffusion and Consistency Models</h1>
+      <p class="paper-meta">Bahman Moraffah &middot; 2025 &middot; 15 min read</p>
+    </header>
+
+    <article class="post-body">
+<p class="lead">U-Nets and Transformers as backbones, how conditioning enters the network, architectures for structured data, and what changes when sampling is reduced to a few steps.</p>
+
+
+<h2>Backbones: U-Nets and Transformers</h2>
+<p>This post summarizes the main architectural ideas behind diffusion models and consistency models. We begin with the fundamental <strong>U-Net architecture</strong> that underpins most diffusion models, explaining how its encoder–decoder structure with skip connections enables multi-scale denoising.</p>
+<p>The use of <strong>ResNet blocks</strong> and <strong>time-step embeddings</strong> allows these networks to be both deep and conditioned on the diffusion process, and <strong>self-attention</strong> layers were integrated to model long-range interactions in images.</p>
+<p>Building on this, <strong>Transformers</strong> have entered the diffusion scene: from hybrid attention-augmented U-Nets to fully transformer-based diffusion backbones such as DiT, which leverage the scalability of the Transformer architecture to achieve state-of-the-art results <a href="#references">[1]</a>.</p>
+<h2>Conditioning</h2>
+<p>Diffusion models incorporate external information in several ways. Simple approaches (adding label embeddings or using FiLM conditioning) are related to analogous designs in GANs such as BigGAN <a href="#references">[2]</a>, while more advanced methods (notably <strong>cross-attention for text-to-image</strong>) greatly enhance the expressiveness of the model <a href="#references">[3]</a>.</p>
+<p><strong>ControlNet</strong> is a significant architectural extension that enables spatial conditioning by adding a parallel, trainable branch to a frozen diffusion model <a href="#references">[4]</a>. This allows diffusion models to accept structured inputs (edges, poses, etc.) and is a prime example of how new capabilities can be introduced by clever architectural additions without retraining from scratch.</p>
+<h2>Specialized Domains</h2>
+<p>In specialized domains, architectural variants such as <strong>EGNN-based networks</strong> provide equivariance and are essential for tasks such as molecule generation <a href="#references">[5]</a>, highlighting that the choice of architecture must respect the symmetries or structure of the data for optimal results. For other data types (audio, video), appropriately tailored architectures (1-D conv networks, 3-D conv or attention over time) are used, but they share common themes of residual learning and multi-scale processing.</p>
+<h2>Fewer Sampling Steps</h2>
+<p>Finally, some approaches reduce the number of diffusion steps. While these are not new architectures per se, methods including <strong>progressive distillation</strong> <a href="#references">[6]</a> and <strong>consistency models</strong> <a href="#references">[7]</a> effectively modify how the network is used or trained to achieve fast sampling. One can view consistency models as pushing the architecture to its extreme, performing the entire generative transformation in one network pass, which blurs the line between diffusion models and traditional one-shot generative models.</p>
+<p>It is remarkable that the very same architectural backbone (e.g. a U-Net) can one day be used in a 1000-step simulation and, after some retraining, also serve as a one-step direct generator, all depending on the objective and constraints applied <a href="#references">[7]</a>.</p>
+<h2>Takeaways</h2>
+<p>Throughout this post the focus has been on <strong>architectural components and their roles</strong>: convolution vs. attention, residual connections, how conditioning information threads through the network, etc. Leaving aside components that are less central to the current state of the art, such as basic autoencoders and non-residual networks, these are the elements that repeatedly show up in cutting-edge models: U-Nets (or Transformers) with residual and attention mechanisms, conditioning interfaces (from simple embedding addition to sophisticated hyper-networks e.g., ControlNet), and scalability through latent space modeling (VQ-VAEs enabling LDMs).</p>
+<p>The story is a clear progression: starting from a single network successfully denoising at multiple scales, then adding ways for the network to be guided (first by class labels, then by text, then by images/conditions), then optimizing the network’s usage to be more efficient. Each progression required new architectural ideas or refinements.</p>
+<p>In conclusion, diffusion model architecture has proven to be <strong>modular and extensible</strong>. One can plug in different backbones (CNN or Transformer), attach different “heads” or conditioning paths, or even chain multiple models (as in distillation) and the generative performance only grows.</p>
+<p>As diffusion models continue to evolve, we anticipate further architectural innovations, perhaps integrating diffusion with retrieval systems, more adaptive transformer structures, or neurosymbolic components, but the building blocks discussed here will likely remain highly relevant. Generative models are an interplay of <strong>architecture, training, and inference</strong>, and understanding the architecture provides a solid foundation to grasp the full picture of how diffusion and consistency models achieve the feats that were once the domain of GANs or other approaches. With this foundation, a reader is well-equipped to study more advanced topics such as diffusion model solvers, score-based models in continuous time, or the latest hybrid architectures that push generative AI forward.</p>
+<h2 id="references">References</h2>
+<ol class="refs">
+<li>W. Peebles and S. Xie. <a href="https://arxiv.org/abs/2212.09748">Scalable diffusion models with Transformers</a>. ICCV, 2023.</li>
+<li>A. Brock, J. Donahue, and K. Simonyan. <a href="https://arxiv.org/abs/1809.11096">Large scale GAN training for high fidelity natural image synthesis</a>. ICLR, 2019.</li>
+<li>R. Rombach, A. Blattmann, D. Lorenz, P. Esser, and B. Ommer. <a href="https://arxiv.org/abs/2112.10752">High-resolution image synthesis with latent diffusion models</a>. CVPR, 2022.</li>
+<li>L. Zhang, A. Rao, and M. Agrawala. <a href="https://arxiv.org/abs/2302.05543">Adding conditional control to text-to-image diffusion models</a>. ICCV, 2023.</li>
+<li>E. Hoogeboom, V. Garcia Satorras, C. Vignac, and M. Welling. <a href="https://arxiv.org/abs/2203.17003">Equivariant diffusion for molecule generation in 3D</a>. ICML, 2022.</li>
+<li>T. Salimans and J. Ho. <a href="https://arxiv.org/abs/2202.00512">Progressive distillation for fast sampling of diffusion models</a>. ICLR, 2022.</li>
+<li>Y. Song, P. Dhariwal, M. Chen, and I. Sutskever. <a href="https://arxiv.org/abs/2303.01469">Consistency models</a>. ICML, 2023.</li>
+</ol>
+    </article>
+
+    <p class="post-nav">&larr; <a href="blog-diffusion-vae.html">Diffusion Variational Autoencoders on Manifolds</a><br><a href="blog-knowledge-distillation.html">Knowledge Distillation: Techniques and Applications</a> &rarr;<br><a href="blog.html">All posts</a></p>
+  </main>
+
+  <footer class="footer">Last updated December 2026.</footer>
+</body>
+</html>

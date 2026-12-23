@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research | Bahman Moraffah</title>
+  <meta name="description" content="Bahman Moraffah, Department of Computer Science, Data Science, and Artificial Intelligence, Worcester Polytechnic Institute. Statistical Artificial Intelligence Lab (SAIL).">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <nav class="site-nav" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a class="nav-name" href="index.html">Bahman Moraffah</a>
+      <div class="nav-links">
+        <a href="index.html" class="">Home</a>
+        <a href="research.html" class="active">Research</a>
+        <a href="https://sail-lab-wpi.github.io/">SAIL</a>
+        <a href="publications.html" class="">Publications</a>
+        <a href="books.html" class="">Books</a>
+        <a href="teaching.html" class="">Teaching</a>
+        <a href="tools.html" class="">Tools</a>
+        <a href="blog.html" class="">Blog</a>
+        <a href="service.html" class="">Service</a>
+        <a href="contact.html" class="">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <header class="page-header">
+      <h1>Research</h1>
+      <p class="lead">Bayesian inference and generative modeling, from mathematical foundations to scientific discovery</p>
+    </header>
+
+    <p>
+      <a href="https://sail-lab-wpi.github.io/">SAIL</a> studies the mathematical, statistical, and computational foundations of artificial intelligence, with an
+      emphasis on Bayesian inference and diffusion-based generative models. We bring together probability theory,
+      stochastic processes, dynamical systems, and statistical machine learning to understand how generative models
+      learn complex distributions, how their sampling processes behave, and how learned models can serve as components
+      of principled statistical inference.
+    </p>
+    <p>
+      Our aim is to develop methods that are mathematically well-founded, computationally tractable, and useful on
+      hard scientific problems. We work on stability, uncertainty, posterior approximation, and constrained sampling,
+      with applications in computational biology, biomedical signal processing, and molecular design.
+    </p>
+    <figure class="fig">
+      <img src="assets/img/noise-to-data.png" alt="Five panels in which a cloud of random points turns into a spiral">
+      <figcaption>A diffusion model generates data by reversing a process that turns data into noise. Simulated on a two-dimensional spiral.</figcaption>
+    </figure>
+
+    <h2 id="stability">Stability and Dynamics of Diffusion Sampling</h2>
+    <p>
+      We study how diffusion-based generative models behave along their sampling trajectories. Our research examines how score estimation error, numerical discretization, and stochasticity propagate through the reverse process, why samplers that share the same marginals can follow very different paths, and when few-step sampling changes the generative process itself.
+    </p>
+    <figure class="fig">
+      <img src="assets/img/direction-stability.png" alt="Sampling trajectories of a deterministic and a stochastic sampler that reach the same two modes">
+      <figcaption>Two samplers that reach the same distribution along very different paths. Simulated with the exact score of a two-mode Gaussian mixture.</figcaption>
+    </figure>
+    <p>
+      We are interested in the sampling path as an object of study in its own right. Two samples can have similar endpoint quality and very different stability along the way, and a small perturbation can be amplified at particular denoising times. We work in both finite-dimensional and function-space settings, drawing on dynamical systems, stochastic analysis, and probability theory to characterize instability and to design samplers that are provably stable.
+    </p>
+
+    <h2 id="inverse">Bayesian Inference and Inverse Problems with Learned Priors</h2>
+    <p>
+      We investigate how learned generative priors can be combined with measurement models to recover latent structure from incomplete, noisy, and indirect observations. Our research covers posterior sampling, hierarchical models with uncertain forward operators, identifiability, and the stability of posterior diffusion in ill-posed problems.
+    </p>
+    <figure class="fig">
+      <img src="assets/img/direction-inverse.png" alt="A signal reconstructed from blurred noisy measurements with a posterior mean and a ninety percent interval">
+      <figcaption>Recovering a signal from blurred and noisy measurements, with an interval that widens where the data say little. Simulated linear inverse problem with a Gaussian prior.</figcaption>
+    </figure>
+    <p>
+      We want uncertainty estimates that are calibrated and can be attributed to their sources, and we are careful about what a given sampler does and does not guarantee. When the forward model and the prior are themselves uncertain, we want to know how much of the posterior variance comes from the signal, the measurement model, and the prior.
+    </p>
+    <p>
+      Recent work in this direction includes <a href="https://arxiv.org/abs/2610.27030">Hilbert-scale stability of posterior diffusion priors</a>, <a href="files/lucid-icassp-2027-submitted.pdf">LUCID</a> for Bayesian PPG-to-ECG reconstruction, <a href="https://arxiv.org/abs/2605.22851">VAMP-Diff</a>, a survey of generative models for photoplethysmography, and <a href="https://ieeexplore.ieee.org/abstract/document/11443761">lineage diffusion models</a>.
+    </p>
+
+    <h2 id="discrete">Discrete and Constrained Generative Models</h2>
+    <p>
+      We develop mathematical and computational methods for diffusion-based generation in discrete and structured spaces, particularly graphs and molecules. The question we keep returning to is how structural constraints interact with the stochastic dynamics of a generative model.
+    </p>
+    <figure class="fig">
+      <img src="assets/img/direction-constrained.png" alt="Random paths that end inside a constraint set, some of which leave the set along the way">
+      <figcaption>Every path shown ends inside the constraint set, but only the blue ones stay inside at every step. Constraining the output and constraining the path give different distributions. Simulated random walks.</figcaption>
+    </figure>
+    <p>
+      We study the difference between constraining only the final output and constraining every step of the sampling trajectory, the distortion of the target distribution that results, and the cost of maintaining feasibility along the way. Our research draws on Markov processes, Doob transforms, spectral theory, and combinatorial analysis to build constrained samplers that preserve the intended target distribution and respect domain-specific requirements.
+    </p>
+    <p>
+      Recent work in this direction includes Constraint Tunneling, on the price of path feasibility in discrete diffusion.
+    </p>
+
+    <h2 id="geometry">Geometry, Spectral Structure, and Generalization</h2>
+    <p>
+      We study what diffusion models learn and why they generalize. Our research analyzes the Fourier and spectral structure of diffusion processes and learned scores, the geometry of data manifolds and learned latent spaces, and the low-noise regime where reverse dynamics depart from Gaussian behavior and a model either generalizes or memorizes its training data.
+    </p>
+    <figure class="fig">
+      <img src="assets/img/direction-spectral.png" alt="Four panels of a random texture that gains finer and finer detail">
+      <figcaption>Coarse structure appears first and fine detail last. A simulated random field with a power-law spectrum, shown through low-pass filters of increasing bandwidth.</figcaption>
+    </figure>
+    <p>
+      We are interested in how information is destroyed and recovered across frequencies, and in what that implies for what a model learns first. We also study flow matching and Schr&ouml;dinger bridges as alternative transport maps, and compare their geometry and stability with those of diffusion.
+    </p>
+    <p>
+      Recent work in this direction includes <a href="https://sail-lab-wpi.github.io/fourier-diffusion-survey/">Fourier Analysis of Diffusion Models</a>, a survey with an interactive companion.
+    </p>
+
+
+    <h2 id="applications">Applications</h2>
+    <h3>Biomedical Signal Processing</h3>
+    <ul>
+      <li><strong>Physiological signals.</strong> Reconstructing ECG from PPG, and modeling photoplethysmography, with uncertainty that can be attributed to its sources.</li>
+      <li><strong>Medical imaging.</strong> Inverse problems in which a learned prior is combined with a measurement model.</li>
+      <li><strong>Cells and genes.</strong> Recovering cellular states and heterogeneous cell populations from complex biological measurements, cell lineages, and gene regulatory networks.</li>
+      <li><strong>Molecules.</strong> Designing graphs and molecules under structural constraints.</li>
+    </ul>
+    <h3>Trajectories, Tracking, and Sensing</h3>
+    <p>
+      Modeling and generating GPS trajectories, inferring movement from sparse and noisy location measurements, and
+      tracking an unknown and time-varying number of objects from radar and multimodal sensors in high clutter.
+    </p>
+    <h3>Wireless Communications and Spectrum Sharing</h3>
+    <p>
+      Coexistence of radar and communication systems, LTE-LAA and Wi-Fi coexistence with model-free reinforcement
+      learning, interference mitigation with time-frequency processing, and information-theoretic privacy.
+    </p>
+
+    <h2 id="earlier">Earlier Work</h2>
+    <p>
+      Before diffusion models, my research was on Bayesian nonparametrics for multiple object tracking, sequential Bayesian inference for gene
+      regulatory networks, and information-theoretic privacy. The <a href="publications.html">Publications</a> page has the full record.
+    </p>
+  </main>
+
+  <footer class="footer">Last updated December 2026.</footer>
+</body>
+</html>

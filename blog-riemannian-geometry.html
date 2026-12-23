@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Latent Space of Diffusion Models with Riemannian Geometry | Bahman Moraffah</title>
+  <meta name="description" content="Looking at the latent space of diffusion models geometrically, through the pullback metric and the local latent basis, to find structure that helps with interpretation and editing.">
+  <link rel="stylesheet" href="assets/style.css">
+  <script>
+    window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+  <nav class="site-nav" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a class="nav-name" href="index.html">Bahman Moraffah</a>
+      <div class="nav-links">
+        <a href="index.html" class="">Home</a>
+        <a href="research.html" class="">Research</a>
+        <a href="https://sail-lab-wpi.github.io/">SAIL</a>
+        <a href="publications.html" class="">Publications</a>
+        <a href="books.html" class="">Books</a>
+        <a href="teaching.html" class="">Teaching</a>
+        <a href="tools.html" class="">Tools</a>
+        <a href="blog.html" class="active">Blog</a>
+        <a href="service.html" class="">Service</a>
+        <a href="contact.html" class="">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <header class="page-header">
+      <p class="crumbs"><a href="blog.html">Blog</a> &rsaquo; Geometry of Diffusion Models</p>
+      <h1>Latent Space of Diffusion Models with Riemannian Geometry</h1>
+      <p class="paper-meta">Bahman Moraffah &middot; 2024 &middot; 15 min read</p>
+    </header>
+
+    <article class="post-body">
+<p class="lead">Looking at the latent space of diffusion models geometrically, through the pullback metric and the local latent basis, to find structure that helps with interpretation and editing.</p>
+
+<h2>Introduction</h2>
+<p>Analyzing the latent space of diffusion models (DMs) from a geometrical perspective gives insight into the underlying structure and relationships encoded within the data. By examining the latent space of DMs through a geometrical perspective, we can uncover patterns, clusters, and representations that may not be immediately apparent in the raw data. This approach enables us to understand the intrinsic geometry of the data manifold, revealing its high-dimensional structure in a more interpretable manner. Additionally, analyzing the latent space geometrically can facilitate tasks such as dimensionality reduction, visualization, and clustering, thereby aiding in model interpretation, feature extraction, and downstream analysis. Using the pullback metric from Riemannian geometry, one can understand the local latent basis and the corresponding local tangent basis in the feature space as shown by Park et al. <a href="#references">[1]</a>.</p>
+<h2>Local Latent Basis</h2>
+<p>The main idea is to discover the local latent basis in the latent space \(X\), which is achieved by performing singular value decomposition (SVD) on the Jacobian matrix \(J_x = \nabla_x h\) of the map \(f: X \rightarrow H\), where \(h\) represents the bottleneck representation in \(H\), and \(H\) is the feature space associated with the bottleneck layer of the U-Net architecture employed in the diffusion model. The SVD yields \(J_x = U \Lambda V^T\), where the columns of \(V\) represent the local latent basis vectors \(\{v_1, v_2, \ldots, v_n\}\) in \(X\), and the columns of \(U\) represent the corresponding local tangent basis vectors \(\{u_1, u_2, \ldots, u_n\}\) in \(H\). These basis vectors capture the directions of maximal variability in the latent and feature spaces, respectively. In addition, they enable semantically meaningful image editing by moving along the basis vector at specific timesteps. By converting the latent direction \(v_i \in T_x\) to the corresponding direction \(u_i \in T_h\), applying parallel transport to move \(u_i\) to \(u'_i \in T_{h'}\), and transforming \(u'_i\) back to \(v'_i \in T_{x'}\), it is shown that the editing directions can be consistently applied across different samples without the need for manual identification of semantic relevance for each sample.</p>
+<h2>Generative Process</h2>
+<p>Park et al. investigate how the geometric structure of DMs evolves during the generative process and differs across different text conditions. They observe that the frequency domain of the local latent basis shifts from low-frequency to high-frequency along the generative process, and the discrepancy between local tangent spaces of different samples increases along the generative process, indicating that finding universally applicable editing directions becomes more challenging at later timesteps.</p>
+<p>Moreover, the study explores the impact of conditioning prompts on the latent structure of text-to-image diffusion models (DMs). It finds that local tangent spaces for semantically similar prompts exhibit substantial overlap, while those for semantically distant prompts show significant variation, providing insights into the model's understanding of prompt semantics and its ability to capture fine-grained distinctions between different prompts.</p>
+<h2>Application in Image Editing</h2>
+<p>Building upon these observations, Park et al. introduce a novel approach to semantic image editing in diffusion models (DMs). They propose that by leveraging the local latent basis, one can perform semantically meaningful image editing by moving along the basis vector at specific timesteps. This enables modifications such as changing the object's color, shape, and texture, without requiring manual identification of semantic relevance for each sample. They demonstrate that their approach can be applied to various applications, including image manipulation, style transfer, and data augmentation, achieving high-quality and semantically consistent results.</p>
+<h2>Conclusion</h2>
+<p>The integration of Riemannian geometry and diffusion models (DMs) offers a promising direction for understanding and improving the interpretability and functionality of these models. By leveraging the pullback metric and local latent basis, researchers can uncover the intrinsic geometry of the data manifold, leading to more interpretable and semantically meaningful representations. Furthermore, this approach enables novel applications in image editing, style transfer, and data augmentation, highlighting the potential for Riemannian geometry to advance the field of diffusion models and their practical utility.</p>
+<h2 id="references">References</h2>
+<ol class="refs">
+<li>Y.-H. Park, M. Kwon, J. Choi, J. Jo, and Y. Uh. <a href="https://arxiv.org/abs/2307.12868">Understanding the latent space of diffusion models through the lens of Riemannian geometry</a>. NeurIPS, 2023.</li>
+</ol>
+    </article>
+
+    <p class="post-nav">&larr; <a href="blog-gamma-diffusion.html">Gamma Denoising Diffusion Models</a><br><a href="blog-diffusion-vae.html">Diffusion Variational Autoencoders on Manifolds</a> &rarr;<br><a href="blog.html">All posts</a></p>
+  </main>
+
+  <footer class="footer">Last updated December 2026.</footer>
+</body>
+</html>
